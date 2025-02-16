@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { Link } from './link'
+import { NextLink } from './NextLink'
 
 export function Text({ className, ...props }) {
   return (
@@ -13,7 +13,7 @@ export function Text({ className, ...props }) {
 
 export function TextLink({ className, ...props }) {
   return (
-    <Link
+    <NextLink
       {...props}
       className={clsx(
         className,

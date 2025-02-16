@@ -2,7 +2,7 @@
 
 import clsx from 'clsx'
 import { createContext, useContext, useState } from 'react'
-import { Link } from './link'
+import { NextLink } from './NextLink'
 
 const TableContext = createContext({
   bleed: false,
@@ -94,7 +94,7 @@ export function TableCell({ className, children, ...props }) {
       )}
     >
       {href && (
-        <Link
+        <NextLink
           data-row-link
           href={href}
           target={target}

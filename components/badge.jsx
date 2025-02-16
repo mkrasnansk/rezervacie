@@ -2,7 +2,7 @@ import * as Headless from '@headlessui/react'
 import clsx from 'clsx'
 import { forwardRef } from 'react'
 import { TouchTarget } from './button'
-import { Link } from './link'
+import { NextLink } from './NextLink'
 
 const colors = {
   red: 'bg-red-500/15 text-red-700 group-data-hover:bg-red-500/25 dark:bg-red-500/10 dark:text-red-400 dark:group-data-hover:bg-red-500/20',
@@ -58,11 +58,11 @@ export const BadgeButton = forwardRef(function BadgeButton(
   )
 
   return 'href' in props ? (
-    <Link {...props} className={classes} ref={ref}>
+    <NextLink {...props} className={classes} ref={ref}>
       <TouchTarget>
         <Badge color={color}>{children}</Badge>
       </TouchTarget>
-    </Link>
+    </NextLink>
   ) : (
     <Headless.Button {...props} className={classes} ref={ref}>
       <TouchTarget>

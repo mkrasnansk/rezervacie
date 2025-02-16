@@ -5,7 +5,7 @@ import clsx from "clsx";
 import { LayoutGroup, motion } from "framer-motion";
 import { forwardRef, useEffect, useId, useState } from "react";
 import { TouchTarget } from "./button";
-import { Link } from "./link";
+import { Link } from "./NextLink";
 import { usePathname } from "next/navigation";
 
 export function Sidebar({ className, ...props }) {

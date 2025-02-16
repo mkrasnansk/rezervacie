@@ -2,7 +2,7 @@ import * as Headless from '@headlessui/react'
 import clsx from 'clsx'
 import { forwardRef } from 'react'
 import { TouchTarget } from './button'
-import { Link } from './link'
+import { NextLink } from './NextLink'
 
 export function Avatar({ src = null, square = false, initials, alt = '', className, ...props }) {
   return (
@@ -46,11 +46,11 @@ export const AvatarButton = forwardRef(function AvatarButton(
   )
 
   return 'href' in props ? (
-    <Link {...props} className={classes} ref={ref}>
+    <NextLink {...props} className={classes} ref={ref}>
       <TouchTarget>
         <Avatar src={src} square={square} initials={initials} alt={alt} />
       </TouchTarget>
-    </Link>
+    </NextLink>
   ) : (
     <Headless.Button {...props} className={classes} ref={ref}>
       <TouchTarget>

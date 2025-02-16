@@ -1,7 +1,7 @@
 import * as Headless from '@headlessui/react'
 import clsx from 'clsx'
 import { forwardRef } from 'react'
-import { Link } from './link'
+import { NextLink } from './NextLink'
 
 const styles = {
   base: [
@@ -166,9 +166,9 @@ export const Button = forwardRef(function Button({ color, outline, plain, classN
   )
 
   return 'href' in props ? (
-    <Link {...props} className={classes} ref={ref}>
+    <NextLink {...props} className={classes} ref={ref}>
       <TouchTarget>{children}</TouchTarget>
-    </Link>
+    </NextLink>
   ) : (
     <Headless.Button {...props} className={clsx(classes, 'cursor-default')} ref={ref}>
       <TouchTarget>{children}</TouchTarget>

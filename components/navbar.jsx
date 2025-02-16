@@ -5,7 +5,7 @@ import clsx from 'clsx'
 import { LayoutGroup, motion } from 'framer-motion'
 import { forwardRef, useId } from 'react'
 import { TouchTarget } from './button'
-import { Link } from './link'
+import { NextLink } from './NextLink'
 
 export function Navbar({ className, ...props }) {
   return <nav {...props} className={clsx(className, 'flex flex-1 items-center gap-4 py-2.5')} />
@@ -62,9 +62,9 @@ export const NavbarItem = forwardRef(function NavbarItem(
         />
       )}
       {'href' in props ? (
-        <Link {...props} className={classes} data-current={current ? 'true' : undefined} ref={ref}>
+        <NextLink {...props} className={classes} data-current={current ? 'true' : undefined} ref={ref}>
           <TouchTarget>{children}</TouchTarget>
-        </Link>
+        </NextLink>
       ) : (
         <Headless.Button
           {...props}

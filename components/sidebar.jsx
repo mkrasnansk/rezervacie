@@ -5,7 +5,7 @@ import clsx from "clsx";
 import { LayoutGroup, motion } from "framer-motion";
 import { forwardRef, useEffect, useId, useState } from "react";
 import { TouchTarget } from "./button";
-import { Link } from "./NextLink";
+import { NextLink } from "./NextLink";
 import { usePathname } from "next/navigation";
 
 export function Sidebar({ className, ...props }) {
@@ -147,7 +147,7 @@ export const SidebarItem = forwardRef(function SidebarItem(
       )}
       {"href" in props ? (
         <Headless.CloseButton
-          as={Link}
+          as={NextLink}
           {...props}
           className={classes}
           data-current={current ? "true" : undefined}

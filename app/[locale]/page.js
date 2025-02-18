@@ -1,7 +1,12 @@
+import { subjectSearchByName } from "@/actions/db/search/subjectSearchByName";
 import { ListSubjects } from "@/components/home/ListSubjects";
 import { SearchSubject } from "@/components/home/SearchSubject";
+import { Suspense } from "react";
 
-export default function Home() {
+export default async function Home() {
+  const data = await await subjectSearchByName({ search: "a" });
+  console.log(data);
+
   return (
     <div className="flex flex-col ">
       {/* <Image
@@ -22,8 +27,12 @@ export default function Home() {
           </li>
           <li>Save and see your changes instantly.</li>
         </ol> */}
+
+   
       <SearchSubject />
-      <ListSubjects />
+      <Suspense fallback={<div>Loading...</div>}>
+        <ListSubjects firstLoadData={data} />
+      </Suspense>
     </div>
   );
 }

@@ -1,11 +1,59 @@
-import React from "react";
+"use client";
+import React, { useRef, useState } from "react";
 import { Select } from "../select";
 import { Heading } from "../heading";
 import { Input, InputGroup } from "../input";
 import { MagnifyingGlassIcon } from "@heroicons/react/16/solid";
 import { Button } from "../button";
+import { Upload } from "../Upload";
+import { handleSetSearchSubjects } from "@/store/features/search/subjectsSearchSlice";
+import { useDispatch } from "react-redux";
 
 export const SearchSubject = () => {
+  // const { data, error, isLoading, mutate, isValidating } = useSWR(`/api/user/favorites`, fetcher, {
+  // 	revalidateIfStale: false,
+  // 	revalidateOnFocus: false,
+  // 	revalidateOnReconnect: false,
+  // });
+
+  const dispatch = useDispatch();
+  const search = useRef();
+  const [info, setInfo] = useState();
+  const [error, setError] = useState();
+
+  function handleSuccess(result, widget) {
+    setInfo(result?.info);
+    setError(null);
+    widget.close({
+      quiet: true,
+    });
+  }
+
+  function handleError(error, _widget) {
+    setInfo(null);
+    setError(error);
+  }
+  const handleSearching = (e) => {
+    clearTimeout(search.current);
+    search.current = setTimeout(() => {
+      console.log(e.target.value);
+
+      fetch(`/api/search/subjects`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ search: e.target.value }),
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          console.log(data);
+          dispatch(handleSetSearchSubjects(data));
+        });
+      console.log(e.target.value);
+    }, 1000);
+  };
+
   return (
     <>
       <Heading>Subject</Heading>
@@ -14,7 +62,12 @@ export const SearchSubject = () => {
           <div>
             <InputGroup>
               <MagnifyingGlassIcon className="size-5" />
-              <Input name="search" placeholder="Search subjects&hellip;" />
+              <Input
+                name="search"
+                onChange={handleSearching}
+                placeholder="Search subjects&hellip;"
+                ref={search}
+              />
             </InputGroup>
           </div>
           <div>

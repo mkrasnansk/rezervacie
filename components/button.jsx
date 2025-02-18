@@ -8,13 +8,16 @@ export const Button = forwardRef(function Button(
   ref
 ) {
   return "href" in props ? (
-    <NextLink {...props} className={classes} ref={ref}>
+    <NextLink {...props} className={className} ref={ref}>
       <TouchTarget>{children}</TouchTarget>
     </NextLink>
   ) : (
     <Headless.Button
       {...props}
-      className={cn("bg-white/40 cursor-pointer  p-2 px-2.5 rounded-md")}
+      className={cn(
+        "bg-white/40 cursor-pointer  p-2 px-2.5 rounded-md",
+        className
+      )}
       ref={ref}
     >
       <TouchTarget>{children}</TouchTarget>

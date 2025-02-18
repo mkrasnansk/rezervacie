@@ -10,7 +10,7 @@ export function Dropdown(props) {
 }
 
 export function DropdownButton({ as = Button, ...props }) {
-  return <Headless.MenuButton as={as} {...props} className="bg-transparent" />;
+  return <Headless.MenuButton as={as} {...props} />;
 }
 
 export function DropdownMenu({ anchor = "bottom", className, ...props }) {

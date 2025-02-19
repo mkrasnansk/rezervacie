@@ -82,11 +82,11 @@ export const ListSubjects = ({ firstLoadData }) => {
                     </NextLink>
                   </div>
                   <div className="text-xs/6 text-zinc-500">
-                    {dayjs(event.created_at).format("DD.MM.YYYY")}
-                    <span aria-hidden="true">·</span> {event.address}
+                    {event.address}
+                    <span aria-hidden="true">·</span> {event.email}
                   </div>
                   <div className="text-xs/6 text-zinc-600">
-                    {event.subject_id}/{event.subject_id} tickets sold
+                    {event.description}
                   </div>
                 </div>
               </div>
@@ -95,7 +95,7 @@ export const ListSubjects = ({ firstLoadData }) => {
                   className="max-sm:hidden"
                   color={!!event.is_available ? "lime" : "zinc"}
                 >
-                  {!!event.is_available ? "available" : "unavailable"}
+                  {!!event.is_available ? "Open" : "Closed"}
                 </Badge>
                 <Dropdown>
                   <DropdownButton

@@ -8,6 +8,7 @@ import { Button } from "../button";
 import { Upload } from "../Upload";
 import { handleSetSearchSubjects } from "@/store/features/search/subjectsSearchSlice";
 import { useDispatch } from "react-redux";
+import { useRouter } from "next/navigation";
 
 export const SearchSubject = () => {
   // const { data, error, isLoading, mutate, isValidating } = useSWR(`/api/user/favorites`, fetcher, {
@@ -15,6 +16,7 @@ export const SearchSubject = () => {
   // 	revalidateOnFocus: false,
   // 	revalidateOnReconnect: false,
   // });
+  const router = useRouter();
 
   const dispatch = useDispatch();
   const search = useRef();
@@ -28,6 +30,9 @@ export const SearchSubject = () => {
       quiet: true,
     });
   }
+  const handleGoCreatePage = () => {
+    router.push("/subject/create");
+  };
 
   function handleError(error, _widget) {
     setInfo(null);
@@ -67,6 +72,7 @@ export const SearchSubject = () => {
                 onChange={handleSearching}
                 placeholder="Search subjects&hellip;"
                 ref={search}
+                className="bg-transparent border-none py-0"
               />
             </InputGroup>
           </div>
@@ -79,7 +85,7 @@ export const SearchSubject = () => {
           </div>
         </div>
         <div>
-          <Button>Create subject</Button>
+          <Button onClick={handleGoCreatePage}>Create subject</Button>
         </div>
       </div>
     </>

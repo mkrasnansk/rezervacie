@@ -41,7 +41,6 @@ export const SearchSubject = () => {
   const handleSearching = (e) => {
     clearTimeout(search.current);
     search.current = setTimeout(() => {
-      console.log(e.target.value);
 
       fetch(`/api/search/subjects`, {
         method: "POST",
@@ -52,10 +51,8 @@ export const SearchSubject = () => {
       })
         .then((res) => res.json())
         .then((data) => {
-          console.log(data);
           dispatch(handleSetSearchSubjects(data));
         });
-      console.log(e.target.value);
     }, 1000);
   };
 

@@ -51,7 +51,7 @@ export const MainLayout = ({ children }) => {
           <NavbarSection>
             <Dropdown>
               <DropdownButton as={NavbarItem}>
-                <Avatar src="/users/erica.jpg" square />
+                <Avatar src="" square />
               </DropdownButton>
               <AccountDropdownMenu anchor="bottom end" />
             </Dropdown>
@@ -78,7 +78,7 @@ export const MainLayout = ({ children }) => {
                 <DropdownItem href="#">
                   <Avatar
                     slot="icon"
-                    src="/teams/catalyst.svg"
+                    src=""
                     className="size-5"
                   />
                   <DropdownLabel>Catalyst</DropdownLabel>
@@ -144,7 +144,7 @@ export const MainLayout = ({ children }) => {
             <Dropdown>
               <DropdownButton as={SidebarItem}>
                 <span className="flex min-w-0 items-center gap-3">
-                  <Avatar src="/users/erica.jpg" className="size-5" alt="" />
+                  <Avatar src="" className="size-5" alt="" />
                   <span className="min-w-0">
                     <span className="block truncate text-sm/5 font-medium text-zinc-950 dark:text-white">
                       Erica

@@ -26,15 +26,16 @@ export const Upload = ({ setId }) => {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center  rounded-lg ">
+    <div className="flex   rounded-lg ">
       <CldUploadButton
         options={{ multiple: true }}
         uploadPreset={cloudPresetName}
-        className="me-2 inline-flex items-center rounded-lg  text-center text-sm font-medium text-white "
+        className="px-3 py-1  inline-flex gap-2 items-center rounded-lg  text-center text-sm font-medium bg-white/10 text-white  hover:text-white/50"
         onError={handleError}
         onSuccess={handleSuccess}
       >
-        <PhotoIcon className=" size-8 hover:text-green-500" />
+        <div>Upload</div>
+        <PhotoIcon className=" size-5 " />
       </CldUploadButton>
 
       {error && <p className="mt-2 text-xs text-red-600">{error.statusText}</p>}

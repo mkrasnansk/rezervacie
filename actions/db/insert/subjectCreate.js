@@ -5,8 +5,6 @@ export const subjectCreate = async (data) => {
   const { name, bio, address, logo, email } = data;
   const search = [name, bio, address, logo, 1, email];
 
-  console.log(search, "search");
-
   try {
     const [result, fields] = await db.query(
       `CALL subject_insert(?)
@@ -15,7 +13,6 @@ export const subjectCreate = async (data) => {
     );
 
     await db.end();
-    console.log(result, "result");
 
     return { status: 200, message: "Success" };
   } catch (error) {

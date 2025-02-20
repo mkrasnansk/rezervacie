@@ -36,7 +36,6 @@ export const SubjectCreateForm = () => {
       },
       body: JSON.stringify({...formData, logo}),
     });
-    console.log(formData);
     router.push("/");
   };
   return (

@@ -1,34 +1,44 @@
 "use client";
-import { getEvents } from "@/data";
-import React, { useEffect, useState } from "react";
-import { Divider } from "../divider";
-import { NextLink } from "../NextLink";
+import { handleSetSearchSubjects } from "@/store/features/search/subjectsSearchSlice";
+import { handleSetActiveEditId } from "@/store/features/subject/subjectsStateSlice";
+import { EllipsisVerticalIcon } from "@heroicons/react/16/solid";
+import { CldImage as CldImageDefault } from "next-cloudinary";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { Badge } from "../badge";
+import { Divider } from "../divider";
 import {
   Dropdown,
   DropdownButton,
   DropdownItem,
   DropdownMenu,
 } from "../dropdown";
-import { EllipsisVerticalIcon } from "@heroicons/react/16/solid";
-import dayjs from "dayjs";
-import {
-  CldImage,
-  CldImage as CldImageDefault,
-  CldImageProps,
-  CldOgImage,
-  CldUploadButton,
-  CldVideoPlayer,
-} from "next-cloudinary";
-import { useSelector } from "react-redux";
+import { NextLink } from "../NextLink";
+import useSWR from "swr";
+import { fetcher } from "@/utils/utils";
 
-export const ListSubjects = ({ firstLoadData }) => {
-  const [events, setEvents] = useState(firstLoadData);
+export const ListSubjects = () => {
+  const dispatch = useDispatch();
+  const router = useRouter();
+  const [events, setEvents] = useState([]);
   const [noData, setNoData] = useState(false);
   const searchListData = useSelector((state) => state.subjectsSearch.list);
 
+  const {
+    data: firstLoadData,
+    error,
+    isLoading,
+    mutate,
+    isValidating,
+  } = useSWR(`/api/search/subjects/firstLoad`, fetcher, {
+    revalidateIfStale: false,
+    revalidateOnFocus: false,
+    revalidateOnReconnect: false,
+  });
+
   useEffect(() => {
-    console.log(searchListData, "searchListData");
+    if (isLoading) return;
     if (searchListData.length) {
       setNoData(false);
       setEvents(searchListData);
@@ -37,6 +47,29 @@ export const ListSubjects = ({ firstLoadData }) => {
       setEvents(firstLoadData);
     }
   }, [searchListData]);
+
+  const handleUpdate = (e) => {
+    dispatch(handleSetActiveEditId(e));
+    router.push(`/subject/edit`);
+  };
+
+  const handleDelete = (e) => {
+    fetch("/api/subject/delete", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(e),
+    }).then((res) => {
+      if (res.status === 200) {
+        dispatch(
+          handleSetSearchSubjects(
+            searchListData.filter((item) => item.subject_id !== e)
+          )
+        );
+      }
+    });
+  };
 
   if (!events.length) return;
 
@@ -109,8 +142,16 @@ export const ListSubjects = ({ firstLoadData }) => {
                     <DropdownItem href={`subject/${event.subject_id}`}>
                       View
                     </DropdownItem>
-                    <DropdownItem>Edit</DropdownItem>
-                    <DropdownItem>Delete</DropdownItem>
+                    <DropdownItem
+                      onClick={() => handleUpdate(event.subject_id)}
+                    >
+                      Edit
+                    </DropdownItem>
+                    <DropdownItem
+                      onClick={() => handleDelete(event.subject_id)}
+                    >
+                      Delete
+                    </DropdownItem>
                   </DropdownMenu>
                 </Dropdown>
               </div>

@@ -7,7 +7,7 @@ const persistConfig = {
   key: "root",
   storage: storage,
   whitelist: ["subjectsSearch"],
-  blacklist: [],
+  blacklist: ["subjectsState"],
 };
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 export const store = configureStore({

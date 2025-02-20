@@ -3,12 +3,10 @@ import clsx from "clsx";
 import { forwardRef, useState } from "react";
 
 export const Textarea = forwardRef(function Textarea(
-  { className, resizable = true, maxLength = 240, ...props },
+  { className, resizable = true, defaultValue, maxLength = 240, ...props },
   ref
 ) {
-  console.log(props);
-  
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState(!!defaultValue ? defaultValue : "");
   return (
     <div
       data-slot="control"

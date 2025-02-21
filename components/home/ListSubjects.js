@@ -31,11 +31,7 @@ export const ListSubjects = () => {
     isLoading,
     mutate,
     isValidating,
-  } = useSWR(`/api/search/subjects/firstLoad`, fetcher, {
-    revalidateIfStale: false,
-    revalidateOnFocus: false,
-    revalidateOnReconnect: false,
-  });
+  } = useSWR(`/api/search/subjects/firstLoad`, fetcher);
 
   useEffect(() => {
     if (isLoading) return;
@@ -46,7 +42,7 @@ export const ListSubjects = () => {
       setNoData(true);
       setEvents(firstLoadData);
     }
-  }, [searchListData]);
+  }, [searchListData, isLoading]);
 
   const handleUpdate = (e) => {
     dispatch(handleSetActiveEditId(e));
@@ -77,7 +73,7 @@ export const ListSubjects = () => {
     <div>
       {noData && (
         <div className="flex mt-10 justify-center">
-          <Badge className="max-sm:hidden" color={"zinc"}>
+          <Badge className="max-sm:hidden" color={"orange"}>
             No data found
           </Badge>
         </div>
@@ -126,7 +122,7 @@ export const ListSubjects = () => {
               <div className="flex items-center gap-4">
                 <Badge
                   className="max-sm:hidden"
-                  color={!!event.is_available ? "lime" : "zinc"}
+                  color={!!event.is_available ? "green" : "orange"}
                 >
                   {!!event.is_available ? "Open" : "Closed"}
                 </Badge>
@@ -134,7 +130,7 @@ export const ListSubjects = () => {
                   <DropdownButton
                     plain
                     aria-label="More options"
-                    className="bg-transparent"
+                    className="bg-transparent text-secondary-50"
                   >
                     <EllipsisVerticalIcon className="size-5" />
                   </DropdownButton>

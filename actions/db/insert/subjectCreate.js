@@ -2,6 +2,9 @@ import { connectCall } from "../connection";
 
 export const subjectCreate = async (data) => {
   const db = await connectCall();
+  if (!db) {
+    return { message: "Error", status: 500 };
+  }
   const { name, bio, address, logo, email } = data;
   const search = [name, bio, address, logo, 1, email];
 

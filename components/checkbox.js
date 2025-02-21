@@ -1,7 +1,8 @@
+"use client";
 import { cn } from "@/utils/utils";
 import * as Headless from "@headlessui/react";
 import clsx from "clsx";
-import { useState } from "react";
+import { forwardRef, useEffect, useState } from "react";
 
 export function CheckboxGroup({ className, ...props }) {
   return (
@@ -71,33 +72,33 @@ const base = [
 
 const colors = {
   "dark/zinc": [
-    "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-zinc-900)] [--checkbox-checked-border:var(--color-zinc-950)]/90",
+    "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-zinc-700)] [--checkbox-checked-border:var(--color-zinc-800)]/90",
     "dark:[--checkbox-checked-bg:var(--color-zinc-600)]",
   ],
   "dark/white": [
-    "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-zinc-900)] [--checkbox-checked-border:var(--color-zinc-950)]/90",
-    "dark:[--checkbox-check:var(--color-zinc-900)] dark:[--checkbox-checked-bg:var(--color-white)] dark:[--checkbox-checked-border:var(--color-zinc-950)]/15",
+    "[--checkbox-check:var(--color-black)] [--checkbox-checked-bg:var(--color-white)] [--checkbox-checked-border:var(--color-zinc-400)]/90",
+    "dark:[--checkbox-check:var(--color-black)] dark:[--checkbox-checked-bg:var(--color-white)] dark:[--checkbox-checked-border:var(--color-zinc-400)]/15",
   ],
   white:
-    "[--checkbox-check:var(--color-zinc-900)] [--checkbox-checked-bg:var(--color-white)] [--checkbox-checked-border:var(--color-zinc-950)]/15",
-  dark: "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-zinc-900)] [--checkbox-checked-border:var(--color-zinc-950)]/90",
-  zinc: "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-zinc-600)] [--checkbox-checked-border:var(--color-zinc-700)]/90",
-  red: "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-red-600)] [--checkbox-checked-border:var(--color-red-700)]/90",
+    "[--checkbox-check:var(--color-black)] [--checkbox-checked-bg:var(--color-white)] [--checkbox-checked-border:var(--color-zinc-400)]/15",
+  dark: "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-zinc-700)] [--checkbox-checked-border:var(--color-zinc-800)]/90",
+  zinc: "[--checkbox-check:var(--color-black)] [--checkbox-checked-bg:var(--color-zinc-300)] [--checkbox-checked-border:var(--color-zinc-400)]/90",
+  red: "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-red-500)] [--checkbox-checked-border:var(--color-red-600)]/90",
   orange:
     "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-orange-500)] [--checkbox-checked-border:var(--color-orange-600)]/90",
   amber:
-    "[--checkbox-check:var(--color-amber-950)] [--checkbox-checked-bg:var(--color-amber-400)] [--checkbox-checked-border:var(--color-amber-500)]/80",
+    "[--checkbox-check:var(--color-black)] [--checkbox-checked-bg:var(--color-amber-300)] [--checkbox-checked-border:var(--color-amber-400)]/80",
   yellow:
-    "[--checkbox-check:var(--color-yellow-950)] [--checkbox-checked-bg:var(--color-yellow-300)] [--checkbox-checked-border:var(--color-yellow-400)]/80",
-  lime: "[--checkbox-check:var(--color-lime-950)] [--checkbox-checked-bg:var(--color-lime-300)] [--checkbox-checked-border:var(--color-lime-400)]/80",
+    "[--checkbox-check:var(--color-black)] [--checkbox-checked-bg:var(--color-yellow-300)] [--checkbox-checked-border:var(--color-yellow-400)]/80",
+  lime: "[--checkbox-check:var(--color-black)] [--checkbox-checked-bg:var(--color-lime-300)] [--checkbox-checked-border:var(--color-lime-400)]/80",
   green:
-    "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-green-600)] [--checkbox-checked-border:var(--color-green-700)]/90",
+    "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-green-500)] [--checkbox-checked-border:var(--color-green-600)]/90",
   emerald:
-    "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-emerald-600)] [--checkbox-checked-border:var(--color-emerald-700)]/90",
-  teal: "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-teal-600)] [--checkbox-checked-border:var(--color-teal-700)]/90",
-  cyan: "[--checkbox-check:var(--color-cyan-950)] [--checkbox-checked-bg:var(--color-cyan-300)] [--checkbox-checked-border:var(--color-cyan-400)]/80",
-  sky: "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-sky-500)] [--checkbox-checked-border:var(--color-sky-600)]/80",
-  blue: "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-blue-600)] [--checkbox-checked-border:var(--color-blue-700)]/90",
+    "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-emerald-500)] [--checkbox-checked-border:var(--color-emerald-600)]/90",
+  teal: "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-teal-500)] [--checkbox-checked-border:var(--color-teal-600)]/90",
+  cyan: "[--checkbox-check:var(--color-black)] [--checkbox-checked-bg:var(--color-cyan-300)] [--checkbox-checked-border:var(--color-cyan-400)]/80",
+  sky: "[--checkbox-check:var(--color-black)] [--checkbox-checked-bg:var(--color-sky-300)] [--checkbox-checked-border:var(--color-sky-400)]/80",
+  blue: "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-blue-500)] [--checkbox-checked-border:var(--color-blue-600)]/90",
   indigo:
     "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-indigo-500)] [--checkbox-checked-border:var(--color-indigo-600)]/90",
   violet:
@@ -110,28 +111,39 @@ const colors = {
   rose: "[--checkbox-check:var(--color-white)] [--checkbox-checked-bg:var(--color-rose-500)] [--checkbox-checked-border:var(--color-rose-600)]/90",
 };
 
-export function Checkbox({ color = "dark/zinc", className, ...props }) {
+export const Checkbox = forwardRef(function Checkbox(
+  { color = "dark/zinc", className, ...props },
+
+  ref
+) {
   const [checkedState, setCheckedState] = useState(props.defaultChecked);
+  const handleChange = (e) => {
+    setCheckedState(e);
+  };
+
   return (
     <Headless.Checkbox
       data-slot="control"
-      checked={checkedState}
-      onChange={(e) => setCheckedState(!checkedState)}
+      checked={!!props.onChange ? props.defaultChecked : checkedState}
       {...props}
+      onChange={(e) => {
+        !!props.onChange && props.onChange(e);
+        handleChange(e);
+      }}
       className={clsx("group inline-flex focus:outline-hidden", className)}
     >
       <span className={clsx([base, colors[color]])}>
         <svg
           className={cn(
-            "size-4 stroke-(--checkbox-check)  group-data-checked:opacity-100 sm:h-3.5 sm:w-3.5",
-            !checkedState ? "opacity-0" : ""
+            "size-4 stroke-(--checkbox-check) group-data-checked:opacity-100 sm:h-3.5 sm:w-3.5 text-black",
+            !checkedState ? "opacity-0" : "opacity-100"
           )}
           viewBox="0 0 14 14"
           fill="none"
         >
           {/* Checkmark icon */}
           <path
-            className="opacity-100 group-data-indeterminate:opacity-0"
+            className="opacity-100 group-data-indeterminate:opacity-0 text-black"
             d="M3 8L6 11L11 3.5"
             strokeWidth={2}
             strokeLinecap="round"
@@ -139,7 +151,7 @@ export function Checkbox({ color = "dark/zinc", className, ...props }) {
           />
           {/* Indeterminate icon */}
           <path
-            className="opacity-0 group-data-indeterminate:opacity-100"
+            className="opacity-0 group-data-indeterminate:opacity-100 text-black"
             d="M3 7H11"
             strokeWidth={2}
             strokeLinecap="round"
@@ -149,4 +161,4 @@ export function Checkbox({ color = "dark/zinc", className, ...props }) {
       </span>
     </Headless.Checkbox>
   );
-}
+});

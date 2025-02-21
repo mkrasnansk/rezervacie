@@ -7,7 +7,7 @@ export function InputGroup({ children, className }) {
     <span
       data-slot="control"
       className={cn(
-        "relative flex items-center gap-1 bg-white/10 rounded-md border border-white/10 p-1 px-2",
+        "relative flex items-center gap-1 bg-secondary-900/10 rounded-md border border-primary-100/10  p-1 px-2",
         className
       )}
     >
@@ -27,7 +27,7 @@ export const Input = forwardRef(function Input(
     <span
       data-slot="control"
       className={cn(
-        "bg-white/5 px-3 rounded-lg py-2 border border-white/10",
+        "bg-primary-50/10   px-3 rounded-lg py-2 border  border-primary-100",
         className
       )}
     >
@@ -35,7 +35,10 @@ export const Input = forwardRef(function Input(
         ref={ref}
         {...props}
         className={
-          cn("bg-white/10", "focus:outline-hidden")
+          cn(
+            "text-base/6 text-secondary-200 placeholder:text-secondary-500",
+            "focus:outline-hidden"
+          )
           // Date classes
         }
       />

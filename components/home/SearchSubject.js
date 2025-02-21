@@ -41,7 +41,6 @@ export const SearchSubject = () => {
   const handleSearching = (e) => {
     clearTimeout(search.current);
     search.current = setTimeout(() => {
-
       fetch(`/api/search/subjects`, {
         method: "POST",
         headers: {
@@ -59,17 +58,17 @@ export const SearchSubject = () => {
   return (
     <>
       <Heading>Subject</Heading>
-      <div className="mt-4 flex flex-row justify-between ">
-        <div className="flex flex-row gap-4">
+      <div className="mt-4 flex  flex-col md:flex-row gap-4 justify-between ">
+        <div className="flex flex-col md:flex-row gap-4">
           <div>
             <InputGroup>
-              <MagnifyingGlassIcon className="size-5" />
+              <MagnifyingGlassIcon className="size-5 text-primary" />
               <Input
                 name="search"
                 onChange={handleSearching}
                 placeholder="Search subjects&hellip;"
                 ref={search}
-                className="bg-transparent border-none py-0"
+                className="bg-transparent  border-none py-0"
               />
             </InputGroup>
           </div>
@@ -81,7 +80,7 @@ export const SearchSubject = () => {
             </Select>
           </div>
         </div>
-        <div>
+        <div className="flex ">
           <Button onClick={handleGoCreatePage}>Create subject</Button>
         </div>
       </div>

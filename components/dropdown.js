@@ -30,9 +30,9 @@ export function DropdownMenu({ anchor = "bottom", className, ...props }) {
         // Handle scrolling when menu won't fit in viewport
         "overflow-y-auto",
         // Popover background
-        "bg-white/10 backdrop-blur-xl dark:bg-zinc-800/10",
+        "bg-secondary-900 backdrop-blur-xl ",
         // Shadows
-        "ring-1 shadow-lg ring-zinc-950/10 dark:ring-white/10 dark:ring-inset",
+        "ring-1 shadow-lg ring-zinc-950/10 ",
         // Define grid at the menu level if subgrid is supported
         "supports-[grid-template-columns:subgrid]:grid supports-[grid-template-columns:subgrid]:grid-cols-[auto_1fr_1.5rem_0.5rem_auto]",
         // Transitions
@@ -44,11 +44,10 @@ export function DropdownMenu({ anchor = "bottom", className, ...props }) {
 
 export function DropdownItem({ className, ...props }) {
   let classes = cn(
-    className,
     // Base styles
     "group cursor-default rounded-lg px-3.5 py-2.5 focus:outline-hidden sm:px-3 sm:py-1.5",
     // Text styles
-    "text-left text-base/6 text-zinc-950 sm:text-sm/6 dark:text-white forced-colors:text-[CanvasText]",
+    "text-left text-base/6 text-secondary-500 sm:text-sm/6 forced-colors:text-[CanvasText]",
     // Focus
     "data-focus:bg-blue-500 data-focus:text-white",
     // Disabled state
@@ -61,7 +60,9 @@ export function DropdownItem({ className, ...props }) {
     "*:data-[slot=icon]:col-start-1 *:data-[slot=icon]:row-start-1 *:data-[slot=icon]:mr-2.5 *:data-[slot=icon]:-ml-0.5 *:data-[slot=icon]:size-5 sm:*:data-[slot=icon]:mr-2 sm:*:data-[slot=icon]:size-4",
     "*:data-[slot=icon]:text-zinc-500 data-focus:*:data-[slot=icon]:text-white dark:*:data-[slot=icon]:text-zinc-400 dark:data-focus:*:data-[slot=icon]:text-white",
     // Avatar
-    "*:data-[slot=avatar]:mr-2.5 *:data-[slot=avatar]:-ml-1 *:data-[slot=avatar]:size-6 sm:*:data-[slot=avatar]:mr-2 sm:*:data-[slot=avatar]:size-5"
+    "*:data-[slot=avatar]:mr-2.5 *:data-[slot=avatar]:-ml-1 *:data-[slot=avatar]:size-6 sm:*:data-[slot=avatar]:mr-2 sm:*:data-[slot=avatar]:size-5",
+    "hover:bg-secondary-700",
+    className
   );
 
   return "href" in props ? (
@@ -104,7 +105,7 @@ export function DropdownHeading({ className, ...props }) {
       {...props}
       className={cn(
         className,
-        "col-span-full grid grid-cols-[1fr_auto] gap-x-12 px-3.5 pt-2 pb-1 text-sm/5 font-medium text-zinc-500 sm:px-3 sm:text-xs/5 dark:text-zinc-400"
+        "col-span-full grid grid-cols-[1fr_auto] gap-x-12 px-3.5 pt-2 pb-1 text-sm/5 font-medium text-secondary-900 sm:px-3 sm:text-xs/5 "
       )}
     />
   );
@@ -116,7 +117,7 @@ export function DropdownDivider({ className, ...props }) {
       {...props}
       className={cn(
         className,
-        "col-span-full mx-3.5 my-1 h-px border-0 bg-zinc-950/5 sm:mx-3 dark:bg-white/10 forced-colors:bg-[CanvasText]"
+        "col-span-full mx-3.5 my-1 h-px border-0 bg-secondary-50/10 sm:mx-3  forced-colors:bg-[CanvasText]"
       )}
     />
   );

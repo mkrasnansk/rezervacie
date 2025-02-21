@@ -2,46 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
-
 input {
-	--tw-ring-shadow: 0 0 #000 !important;
-	outline: none;
-	padding: 5px;
+  --tw-ring-shadow: 0 0 #000 !important;
+  outline: none;
+  padding: 5px;
 }
 textarea {
-	--tw-ring-shadow: 0 0 #000 !important;
-	outline: none;
-	padding: 5px;
+  --tw-ring-shadow: 0 0 #000 !important;
+  outline: none;
+  padding: 5px;
 }
 
 select {
-	--tw-ring-shadow: 0 0 #000 !important;
-	outline: none;
+  --tw-ring-shadow: 0 0 #000 !important;
+  outline: none;
 }
 
 input {
-	background-color: transparent !important;
+  background-color: transparent !important;
 }
 textarea {
-	background-color: transparent;
+  background-color: transparent;
 }
 
 /* Custom scrollbar styles */
 *::-webkit-scrollbar {
-	width: 10px; /* Adjust the width to make it narrower */
+  width: 10px; /* Adjust the width to make it narrower */
 }
 
 *::-webkit-scrollbar-track {
-	background: none;
+  background: none;
 }
 
 *::-webkit-scrollbar-thumb {
-	background-color: #d1d1d1;
-	border-radius: 10px;
-	border: 1px solid #ffffff; /* Adjust the border to fit the new width */
+  background-color: #d1d1d1;
+  border-radius: 10px;
+  border: 1px solid #ffffff; /* Adjust the border to fit the new width */
 }
 div {
-	--tw-ring-shadow: 0 0 #000 !important;
+  --tw-ring-shadow: 0 0 #000 !important;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -55,4 +54,70 @@ body {
   color: var(--foreground);
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  :root {
+    /* BASE COLORS */
+    --primary-50: 247 247 247;
+    --primary-100: 230 230 230;
+    --primary-200: 223 223 223;
+    --primary-300: 200 200 200;
+    --primary-400: 173 173 173;
+    --primary-500: 153 153 153;
+    --primary-600: 136 136 136;
+    --primary-700: 123 123 123;
+    --primary-800: 103 103 103;
+    --primary-900: 84 84 84;
+    --primary-950: 54 54 54;
+
+    --brand-50: 240 245 240;
+    --brand-100: 225 240 225;
+    --brand-200: 204 230 204;
+    --brand-300: 179 217 179;
+    --brand-400: 153 204 153;
+    --brand-500: 128 191 128;
+    --brand-600: 102 153 102;
+    --brand-700: 77 115 77;
+    --brand-800: 51 77 51;
+    --brand-900: 26 38 26;
+    --brand-950: 13 19 13;
+
+    --secondary-50: 247 247 247;
+    --secondary-100: 230 230 230;
+    --secondary-200: 223 223 223;
+    --secondary-300: 200 200 200;
+    --secondary-400: 173 173 173;
+    --secondary-500: 153 153 153;
+    --secondary-600: 136 136 136;
+    --secondary-700: 123 123 123;
+    --secondary-800: 103 103 103;
+    --secondary-900: 84 84 84;
+    --secondary-950: 54 54 54;
+  }
+  :root[class~="dark"] {
+    --primary-50: 23 23 23;
+    --primary-100: 28 28 28;
+    --primary-200: 38 38 38;
+    --primary-300: 56 56 56;
+    --primary-400: 82 82 82;
+    --primary-500: 102 102 102;
+    --primary-600: 120 120 120;
+    --primary-700: 133 133 133;
+    --primary-800: 151 151 151;
+    --primary-900: 171 171 171;
+    --primary-950: 201 201 201;
+
+    --secondary-50: 8 8 8;
+    --secondary-100: 31 31 31;
+    --secondary-200: 48 48 48;
+    --secondary-300: 79 79 79;
+    --secondary-400: 97 97 97;
+    --secondary-500: 130 130 130;
+    --secondary-600: 158 158 158;
+    --secondary-700: 173 173 173;
+    --secondary-800: 196 196 196;
+    --secondary-900: 222 222 222;
+    --secondary-950: 237 237 237;
+  }
 }

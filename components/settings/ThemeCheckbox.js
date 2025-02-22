@@ -13,15 +13,13 @@ export const ThemeCheckbox = () => {
   const handleToggleTheme = (e) => {
     setMounted(!mounted);
     setTheme(mounted ? "dark" : "light");
-
-    console.log(resolvedTheme);
   };
 
   return (
     <div>
       <CheckboxField>
         <Checkbox
-          className="dark:text-white  stroke-orange-300 dark:Ffill-white"
+          className="dark:stroke-lime-300 shadow rounded"
           name="available"
           onChange={handleToggleTheme}
           defaultChecked={mounted}

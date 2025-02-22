@@ -5,11 +5,11 @@ import { TouchTarget } from "./button";
 import { NextLink } from "./NextLink";
 
 const colors = {
-  red: "bg-red-500/15 text-red-700 group-data-hover:bg-red-500/25 ",
-  orange: "bg-orange-500/15 text-orange-500 group-data-hover:bg-orange-500/25 ",
+  red: "bg-red-500/15 text-red-400 group-data-hover:bg-red-500/25 ",
+  orange: "bg-orange-500/15 text-orange-400 group-data-hover:bg-orange-500/25 ",
   amber: "bg-amber-400/20 text-amber-700 group-data-hover:bg-amber-400/30 ",
   yellow: "bg-yellow-400/20 text-yellow-700 group-data-hover:bg-yellow-400/30 ",
-  lime: "bg-lime-400/20 text-lime-700 group-data-hover:bg-lime-400/30 ",
+  lime: "bg-lime-400/15 border border-lime-600/10 text-lime-400 group-data-hover:bg-lime-400/30 ",
   green: "bg-green-500/25 text-green-500 group-data-hover:bg-green-500/25 ",
   emerald:
     "bg-emerald-500/15 text-emerald-700 group-data-hover:bg-emerald-500/25 ",

@@ -48,6 +48,19 @@ export const ListSubjects = () => {
     dispatch(handleSetActiveEditId(e));
     router.push(`/subject/edit`);
   };
+  const handleSubscribe = (e) => {
+    fetch("/api/user/add/favoriteSubject", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: e,
+    }).then((res) => {
+      if (res.status === 200) {
+        console.log("Subscribed");
+      }
+    });
+  };
 
   const handleDelete = (e) => {
     fetch("/api/subject/delete", {
@@ -86,7 +99,7 @@ export const ListSubjects = () => {
               <div className="flex gap-6 py-6">
                 <div className="w-32 shrink-0">
                   <NextLink
-                    href={`subject/${event.subject_id}`}
+                    href={`events/${event.subject_id}`}
                     aria-hidden="true"
                   >
                     {!!event.logo_path && (
@@ -106,15 +119,15 @@ export const ListSubjects = () => {
                 </div>
                 <div className="space-y-1.5">
                   <div className="text-base/6 font-semibold">
-                    <NextLink href={`subject/${event.subject_id}`}>
+                    <NextLink href={`events/${event.subject_id}`}>
                       {event.name}
                     </NextLink>
                   </div>
-                  <div className="text-xs/6 text-zinc-500">
+                  <div className="text-xs/6 text-secondary-500">
                     {event.address}
                     <span aria-hidden="true">·</span> {event.email}
                   </div>
-                  <div className="text-xs/6 text-zinc-600">
+                  <div className="text-xs/6 text-secondary-600">
                     {event.description}
                   </div>
                 </div>
@@ -122,7 +135,7 @@ export const ListSubjects = () => {
               <div className="flex items-center gap-4">
                 <Badge
                   className="max-sm:hidden"
-                  color={!!event.is_available ? "green" : "orange"}
+                  color={!!event.is_available ? "lime" : "red"}
                 >
                   {!!event.is_available ? "Open" : "Closed"}
                 </Badge>
@@ -135,7 +148,7 @@ export const ListSubjects = () => {
                     <EllipsisVerticalIcon className="size-5" />
                   </DropdownButton>
                   <DropdownMenu anchor="bottom end">
-                    <DropdownItem href={`subject/${event.subject_id}`}>
+                    <DropdownItem href={`events/${event.subject_id}`}>
                       View
                     </DropdownItem>
                     <DropdownItem
@@ -147,6 +160,11 @@ export const ListSubjects = () => {
                       onClick={() => handleDelete(event.subject_id)}
                     >
                       Delete
+                    </DropdownItem>
+                    <DropdownItem
+                      onClick={() => handleSubscribe(event.subject_id)}
+                    >
+                      Subscribe
                     </DropdownItem>
                   </DropdownMenu>
                 </Dropdown>

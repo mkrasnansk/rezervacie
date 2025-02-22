@@ -1,10 +1,7 @@
-import { Heading } from "@/components/heading";
+import { favoritesAll } from "@/actions/db/get/favoritesAll";
+import { Favorites } from "@/components/events/Favorites";
 
 const page = async () => {
-  return (
-    <>
-      <Heading>Good afternoon, Events</Heading>
-    </>
-  );
+  return <Favorites />;
 };
 export default page;

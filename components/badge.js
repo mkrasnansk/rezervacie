@@ -25,6 +25,8 @@ const colors = {
   pink: "bg-pink-400/15 text-pink-700 group-data-hover:bg-pink-400/25 ",
   rose: "bg-rose-400/15 text-rose-700 group-data-hover:bg-rose-400/25 ",
   zinc: "bg-zinc-600/10 text-zinc-700 group-data-hover:bg-zinc-600/20 ",
+  secondary:
+    "bg-secondary-600/10 text-secondary-700 group-data-hover:bg-secondary-600/20 ",
 };
 
 export function Badge({ color = "zinc", className, ...props }) {

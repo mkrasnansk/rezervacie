@@ -15,7 +15,10 @@ export const Button = forwardRef(function Button(
     <Headless.Button
       {...props}
       className={cn(
-        "bg-secondary-200 cursor-pointer w-full md:w-fit py-[9px] px-2.5 rounded-md text-secondary-950",
+        " cursor-pointer w-full md:w-fit py-[9px] px-2.5 rounded-md ",
+        outline
+          ? "border border-secondary-200 text-secondary-50"
+          : "bg-secondary-200 text-secondary-950",
         className
       )}
       ref={ref}

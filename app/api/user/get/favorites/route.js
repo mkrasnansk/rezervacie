@@ -1,5 +1,3 @@
-
-
 import { favoritesAll } from "@/actions/db/get/favoritesAll";
 
 export async function GET() {

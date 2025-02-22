@@ -1,27 +1,18 @@
 "use client";
-import { cn, fetcher } from "@/utils/utils";
-import { Cog6ToothIcon } from "@heroicons/react/24/outline";
-import { PencilIcon } from "@heroicons/react/24/solid";
+import { fetcher } from "@/utils/utils";
 import dayjs from "dayjs";
 import { CldImage as CldImageDefault } from "next-cloudinary";
+import { useRouter } from "next/navigation";
 import useSWR from "swr";
 import { Badge } from "../badge";
 import { Button } from "../button";
 import { Heading, Subheading } from "../heading";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "../table";
 import { Stat } from "../stat";
-import { NextLink } from "../NextLink";
 import { EventsTable } from "./EventsTable";
 import { NoEvents } from "./NoEvents";
 
 export const EventsForSubject = ({ id, subject }) => {
+  const router = useRouter();
   const {
     data: events,
     error,
@@ -29,6 +20,10 @@ export const EventsForSubject = ({ id, subject }) => {
     mutate,
     isValidating,
   } = useSWR(`/api/subject/events/${id}`, fetcher);
+
+  const handleCreateNew = () => {
+    router.push(`/event/${id}/create`);
+  };
 
   if (isLoading) return <div>Loading...</div>;
   if (error) return <div>Error</div>;
@@ -68,7 +63,9 @@ export const EventsForSubject = ({ id, subject }) => {
         </div>
         <div className="flex gap-4">
           {/* <Button outline>Edit</Button> */}
-          <Button>Create new event</Button>
+          <Button type="button" onClick={handleCreateNew}>
+            Create new event
+          </Button>
         </div>
       </div>
       <div className="mt-8 grid gap-8 sm:grid-cols-3">

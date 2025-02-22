@@ -27,7 +27,7 @@ export const Input = forwardRef(function Input(
     <span
       data-slot="control"
       className={cn(
-        "bg-primary-50/10   px-3 rounded-lg py-2 border  border-primary-100",
+        "bg-secondary-900   px-3 rounded-lg py-2 border  border-secondary-800",
         className
       )}
     >

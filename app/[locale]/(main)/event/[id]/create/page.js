@@ -1,8 +1,7 @@
-import { eventById } from "@/actions/db/get/eventById";
-import { EventDetail } from "@/components/events/EventDetail";
+import { EventCreate } from "@/components/events/EventCreate";
 
 export default async function page({ params }) {
   const { id } = await params;
-  const event = await eventById(id);
-  return <EventDetail event={event} />;
+
+  return <EventCreate id={id} />;
 }

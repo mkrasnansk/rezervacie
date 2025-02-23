@@ -173,7 +173,7 @@ export const EventCreate = ({ id }) => {
           >
             {errorState}
           </span>{" "}
-          <Button type="button" onClick={() => router.push("/")}>
+          <Button type="button" onClick={() => router.push(`/events/${id}`)}>
             Close
           </Button>
           <Button type="submit">Create event</Button>

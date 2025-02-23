@@ -1,0 +1,92 @@
+"use client";
+import React from "react";
+import { Divider } from "../divider";
+import { NextLink } from "../NextLink";
+import { CldImage as CldImageDefault } from "next-cloudinary";
+import { Badge } from "../badge";
+import {
+  Dropdown,
+  DropdownButton,
+  DropdownItem,
+  DropdownMenu,
+} from "../dropdown";
+import { EllipsisVerticalIcon } from "@heroicons/react/24/outline";
+
+export const FavoriteSubjects = ({ subjects }) => {
+  return (
+    <div>
+      <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+        {subjects.map((subject, index) => (
+          <div
+            key={subject.subject_id}
+            className=" p-4  odd:border-r odd:border-secondary-900"
+          >
+            <div className="grid grid-cols-1 gap-4">
+              <div className="">
+                <NextLink
+                  href={`events/${subject.subject_id}`}
+                  aria-hidden="true"
+                >
+                  {!!subject.subject_logo_path && (
+                    <CldImageDefault
+                      src={subject.subject_logo_path}
+                      width="200"
+                      height="200"
+                      alt={subject.subject_logo_path}
+                      className="aspect-3/2 rounded-lg shadow-sm"
+                      crop={{
+                        type: "auto",
+                        source: true,
+                      }}
+                    />
+                  )}
+                </NextLink>
+              </div>
+              <div className="space-y-1.5">
+                <div className="text-base/6 font-semibold">
+                  <NextLink href={`events/${subject.subject_id}`}>
+                    {subject.subject_name}
+                  </NextLink>
+                </div>
+                <div className="text-xs/5 text-secondary-500">
+                  {subject.subject_address}
+                  <span aria-hidden="true">·</span> {subject.email}
+                </div>
+                <div className="text-xs/4 text-secondary-600 max-w-[200px]">
+                  {subject.subject_description}
+                </div>
+                <div className="flex items-center gap-4">
+                  <Badge
+                    className="max-sm:hidden"
+                    color={!!subject.subject_is_available ? "lime" : "red"}
+                  >
+                    {!!subject.subject_is_available ? "Open" : "Closed"}
+                  </Badge>
+                  <Dropdown>
+                    <DropdownButton
+                      plain
+                      aria-label="More options"
+                      className="bg-transparent text-secondary-50"
+                    >
+                      <EllipsisVerticalIcon className="size-5" />
+                    </DropdownButton>
+                    <DropdownMenu anchor="bottom end">
+                      <DropdownItem href={`events/${subject.subject_id}`}>
+                        View
+                      </DropdownItem>
+                      <DropdownItem
+                        onClick={() => handleUnsuscribe(subject.subject_id)}
+                      >
+                        Unsuscribe
+                      </DropdownItem>
+                    </DropdownMenu>
+                  </Dropdown>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};

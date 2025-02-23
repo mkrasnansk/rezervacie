@@ -86,57 +86,47 @@ export const ListSubjects = () => {
     <div>
       {noData && (
         <div className="flex mt-10 justify-center">
-          <Badge className="max-sm:hidden" color={"orange"}>
-            No data found
-          </Badge>
+          <Badge color={"orange"}>No data found</Badge>
         </div>
       )}
-      <ul className="mt-10">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mt-10">
         {events.map((event, index) => (
-          <li key={event.subject_id}>
-            <Divider soft={index > 0} />
-            <div className="flex items-center justify-between">
-              <div className="flex gap-6 py-6">
-                <div className="w-32 shrink-0">
-                  <NextLink
-                    href={`events/${event.subject_id}`}
-                    aria-hidden="true"
-                  >
-                    {!!event.logo_path && (
-                      <CldImageDefault
-                        src={event.logo_path} // Use this sample image or upload your own via the Media Explorer
-                        width="500" // Transform the image: auto-crop to square aspect_ratio
-                        height="500"
-                        alt={event.logo_path}
-                        className="aspect-3/2 rounded-lg shadow-sm"
-                        crop={{
-                          type: "auto",
-                          source: true,
-                        }}
-                      />
-                    )}
+          <div key={event.subject_id} className=" p-4 ">
+            <div className="flex flex-col">
+              <NextLink href={`events/${event.subject_id}`} aria-hidden="true">
+                {!event.logo_path && (
+                  <div className="w-full  bg-secondary-950 aspect-square rounded-lg shadow-sm"></div>
+                )}
+                {!!event.logo_path && (
+                  <CldImageDefault
+                    src={event.logo_path}
+                    width="500"
+                    height="500"
+                    alt={event.logo_path}
+                    className="aspect-3/2 rounded-lg shadow-sm"
+                    crop={{
+                      type: "auto",
+                      source: true,
+                    }}
+                  />
+                )}
+              </NextLink>
+              <div className="mt-4 space-y-1.5">
+                <div className="text-lg font-semibold">
+                  <NextLink href={`events/${event.subject_id}`}>
+                    {event.name}
                   </NextLink>
                 </div>
-                <div className="space-y-1.5">
-                  <div className="text-base/6 font-semibold">
-                    <NextLink href={`events/${event.subject_id}`}>
-                      {event.name}
-                    </NextLink>
-                  </div>
-                  <div className="text-xs/6 text-secondary-500">
-                    {event.address}
-                    <span aria-hidden="true">·</span> {event.email}
-                  </div>
-                  <div className="text-xs/6 text-secondary-600">
-                    {event.description}
-                  </div>
+                <div className="text-sm text-secondary-500">
+                  {event.address}
+                </div>
+                <div className="text-sm text-secondary-500">{event.email}</div>
+                <div className="text-sm text-secondary-600">
+                  {event.description}
                 </div>
               </div>
-              <div className="flex items-center gap-4">
-                <Badge
-                  className="max-sm:hidden"
-                  color={!!event.is_available ? "lime" : "red"}
-                >
+              <div className="mt-4 flex justify-between items-center">
+                <Badge color={!!event.is_available ? "lime" : "red"}>
                   {!!event.is_available ? "Open" : "Closed"}
                 </Badge>
                 <Dropdown>
@@ -170,9 +160,9 @@ export const ListSubjects = () => {
                 </Dropdown>
               </div>
             </div>
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 };

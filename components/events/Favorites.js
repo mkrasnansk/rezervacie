@@ -33,10 +33,13 @@ export const Favorites = ({ events, subjects }) => {
 
   return (
     <div>
-      <Heading>Subjects</Heading>
+      <Heading>My Subjects</Heading>
       {!!data.subjects.length && <FavoriteSubjects subjects={data.subjects} />}
-      <Heading>Events</Heading>
-      {!!data.events.length && <FavoriteEvents events={data.events} />}
+      <Divider />
+      <div className="mt-10">
+        <Heading>My Events</Heading>
+        {!!data.events.length && <FavoriteEvents events={data.events} />}
+      </div>
     </div>
   );
 };

@@ -18,11 +18,10 @@ export const FavoriteEvents = ({ events }) => {
       <ul className="mt-10">
         {events.map((event, index) => (
           <li key={event.event_id}>
-            <Divider soft={index > 0} />
             <div className="flex items-center justify-between">
               <div className="flex gap-6 py-6">
                 <div className="space-y-1.5">
-                  <div className="text-base/6 font-semibold">
+                  <div className="text-base/6 font-semibold text-secondary-50">
                     <NextLink href={`events/${event.subject_id}`}>
                       {event.event_title}
                     </NextLink>
@@ -60,7 +59,6 @@ export const FavoriteEvents = ({ events }) => {
                 <Badge color="lime">{event.performer}</Badge>
                 <Badge color="lime">{event.capacity}</Badge>
                 <Badge
-                  className="max-sm:hidden"
                   color={
                     dayjs(event.start_datetime).isBefore(dayjs(), "day")
                       ? "secondary"
@@ -96,6 +94,7 @@ export const FavoriteEvents = ({ events }) => {
                 </Dropdown>
               </div>
             </div>
+            <Divider soft={index > 0} />
           </li>
         ))}
       </ul>

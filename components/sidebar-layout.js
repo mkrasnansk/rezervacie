@@ -3,6 +3,7 @@
 import * as Headless from "@headlessui/react";
 import { useState } from "react";
 import { NavbarItem } from "./navbar";
+import { Bars2Icon } from "@heroicons/react/24/outline";
 
 function OpenMenuIcon() {
   return (
@@ -31,10 +32,12 @@ function MobileSidebar({ open, close, children }) {
         transition
         className="fixed inset-y-0 w-full max-w-80 p-2 transition duration-300 ease-in-out data-closed:-translate-x-full"
       >
-        <div className="flex h-full flex-col rounded-lg bg-white ring-1 shadow-xs ring-zinc-950/5 dark:bg-zinc-900 dark:ring-white/10">
+        <div className="flex h-full flex-col rounded-lg bg-secondary-50 ring-1 shadow-xs ring-secondary-950/5 dark:bg-secondary-900 dark:ring-white/10">
           <div className="-mb-3 px-4 pt-3">
             <Headless.CloseButton as={NavbarItem} aria-label="Close navigation">
-              <CloseMenuIcon />
+              <div>
+                <CloseMenuIcon />
+              </div>
             </Headless.CloseButton>
           </div>
           {children}
@@ -45,13 +48,12 @@ function MobileSidebar({ open, close, children }) {
 }
 
 export function SidebarLayout({ navbar, sidebar, children }) {
-  let [showSidebar, setShowSidebar] = useState(false);
+  const [showSidebar, setShowSidebar] = useState(false);
 
   return (
     <div className="relative isolate flex min-h-svh w-full bg-secondary-950 max-lg:flex-col  ">
       {/* Sidebar on desktop */}
       <div className="fixed inset-y-0 left-0 w-64 max-lg:hidden">{sidebar}</div>
-
       {/* Sidebar on mobile */}
       <MobileSidebar open={showSidebar} close={() => setShowSidebar(false)}>
         {sidebar}
@@ -63,8 +65,11 @@ export function SidebarLayout({ navbar, sidebar, children }) {
           <NavbarItem
             onClick={() => setShowSidebar(true)}
             aria-label="Open navigation"
+            className="z-50"
           >
-            <OpenMenuIcon />
+            <div>
+              <Bars2Icon className="size-5 text-secondary-800" />
+            </div>
           </NavbarItem>
         </div>
         <div className="min-w-0 flex-1">{navbar}</div>

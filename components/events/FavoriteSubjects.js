@@ -15,18 +15,18 @@ import { EllipsisVerticalIcon } from "@heroicons/react/24/outline";
 export const FavoriteSubjects = ({ subjects }) => {
   return (
     <div>
-      <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-2">
         {subjects.map((subject, index) => (
-          <div
-            key={subject.subject_id}
-            className=" p-4  odd:border-r odd:border-secondary-900"
-          >
-            <div className="grid grid-cols-1 gap-4">
+          <div key={subject.subject_id} className=" md:p-4 ">
+            <div className="grid grid-cols-2 gap-4 ">
               <div className="">
                 <NextLink
                   href={`events/${subject.subject_id}`}
                   aria-hidden="true"
                 >
+                  {!subject.subject_logo_path && (
+                    <div className="w-full bg-secondary-900/20 md:bg-secondary-950 aspect-square rounded-lg shadow-sm "></div>
+                  )}
                   {!!subject.subject_logo_path && (
                     <CldImageDefault
                       src={subject.subject_logo_path}
@@ -43,7 +43,7 @@ export const FavoriteSubjects = ({ subjects }) => {
                 </NextLink>
               </div>
               <div className="space-y-1.5">
-                <div className="text-base/6 font-semibold">
+                <div className="text-base/6 font-semibold text-secondary-50">
                   <NextLink href={`events/${subject.subject_id}`}>
                     {subject.subject_name}
                   </NextLink>
@@ -57,7 +57,6 @@ export const FavoriteSubjects = ({ subjects }) => {
                 </div>
                 <div className="flex items-center gap-4">
                   <Badge
-                    className="max-sm:hidden"
                     color={!!subject.subject_is_available ? "lime" : "red"}
                   >
                     {!!subject.subject_is_available ? "Open" : "Closed"}

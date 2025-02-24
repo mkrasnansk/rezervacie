@@ -1,5 +1,13 @@
 "use client";
-import React from "react";
+import { eventSubjectDelete } from "@/actions/db/delete/eventSubjectDelete";
+import { cn } from "@/utils/utils";
+import { Cog6ToothIcon, EyeIcon, TrashIcon } from "@heroicons/react/24/outline";
+import { PencilIcon } from "@heroicons/react/24/solid";
+import dayjs from "dayjs";
+import { Badge } from "../badge";
+import { Button } from "../button";
+import { Divider } from "../divider";
+import { NextLink } from "../NextLink";
 import {
   Table,
   TableBody,
@@ -8,15 +16,21 @@ import {
   TableHeader,
   TableRow,
 } from "../table";
-import { Cog6ToothIcon, EyeIcon } from "@heroicons/react/24/outline";
-import { Badge } from "../badge";
-import { NextLink } from "../NextLink";
-import { PencilIcon } from "@heroicons/react/24/solid";
-import dayjs from "dayjs";
-import { cn } from "@/utils/utils";
-import { Divider } from "../divider";
 
-export const EventsTable = ({ events }) => {
+export const EventsTable = ({ subjectId, events, mutate }) => {
+  const handleDeleteSubjectEvent = (eventId) => {
+
+    fetch("/api/event/delete", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ id: subjectId, eventId }),
+    }).then(() => {
+      mutate();
+    });
+  };
+
   return (
     <Table className="mt-4 [--gutter:--spacing(6)] lg:[--gutter:--spacing(10)]">
       <TableHead>
@@ -25,10 +39,10 @@ export const EventsTable = ({ events }) => {
           <TableHeader>Event name</TableHeader>
           <TableHeader>Date</TableHeader>
           <TableHeader>Lektor</TableHeader>
-          <TableHeader>Available</TableHeader>
-          <TableHeader className="text-right">Places</TableHeader>
+          <TableHeader className="text-right">Available</TableHeader>
+          <TableHeader className="t">Places</TableHeader>
           <TableHeader className="">
-            <div className="flex justify-end me-5">
+            <div className="flex justify-center ">
               <Cog6ToothIcon className="size-5 " />
             </div>
           </TableHeader>
@@ -92,10 +106,24 @@ export const EventsTable = ({ events }) => {
             >
               {event.capacity}
             </TableCell>
-            <TableCell className="text-right text-secondary-400">
-              <div className="flex gap-2 justify-end ">
+            <TableCell className=" text-secondary-400">
+              <div className="flex gap-2 justify-center ">
                 <div>
-                  <NextLink href={`/event/${event.event_id}/detail`}>
+                  <Button
+                    type="button"
+                    className="bg-transparent p-0"
+                    onClick={() => handleDeleteSubjectEvent(event.event_id)}
+                  >
+                    <TrashIcon className="size-5 text-red-500" />
+                  </Button>
+                </div>
+                <div>
+                  <Divider className="border-t-0 border-l h-5" />
+                </div>
+                <div>
+                  <NextLink
+                    href={`/event/${subjectId}/detail/${event.event_id}`}
+                  >
                     <EyeIcon className="size-5 text-lime-500" />
                   </NextLink>
                 </div>
@@ -103,7 +131,7 @@ export const EventsTable = ({ events }) => {
                   <Divider className="border-t-0 border-l h-5" />
                 </div>
                 <div>
-                  <NextLink href={`/event/${event.event_id}/create`}>
+                  <NextLink href={`/event/${subjectId}/edit/${event.event_id}`}>
                     <PencilIcon className="size-5 text-lime-500" />
                   </NextLink>
                 </div>

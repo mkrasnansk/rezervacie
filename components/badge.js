@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { forwardRef } from "react";
 import { TouchTarget } from "./button";
 import { NextLink } from "./NextLink";
+import { cn } from "@/utils/utils";
 
 const colors = {
   red: "bg-red-500/15 text-red-400 group-data-hover:bg-red-500/25 ",
@@ -29,14 +30,14 @@ const colors = {
     "bg-secondary-600/10 text-secondary-700 group-data-hover:bg-secondary-600/20 ",
 };
 
-export function Badge({ color = "zinc", className, ...props }) {
+export function Badge({ color = "secondary", className, ...props }) {
   return (
     <span
       {...props}
-      className={clsx(
-        className,
+      className={cn(
         "inline-flex items-center gap-x-1.5 rounded-md px-1.5 py-0.5 text-sm/5 font-medium sm:text-xs/5 forced-colors:outline",
-        colors[color]
+        colors[color],
+        className
       )}
     />
   );

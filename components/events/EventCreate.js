@@ -9,6 +9,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { cn } from "@/utils/utils";
 import { Select } from "../select";
+import { NextLink } from "../NextLink";
+import { ChevronLeftIcon } from "@heroicons/react/16/solid";
 
 export const EventCreate = ({ id }) => {
   const router = useRouter();
@@ -46,11 +48,20 @@ export const EventCreate = ({ id }) => {
   };
 
   return (
-    <div>
+    <div className=" ">
+      <div className="max-lg:hidden">
+        <NextLink
+          href={`/events/${id}`}
+          className="inline-flex items-center gap-2 text-sm/6 text-zinc-500 dark:text-zinc-400"
+        >
+          <ChevronLeftIcon className="size-4 fill-zinc-400 dark:fill-zinc-500" />
+          Events
+        </NextLink>
+      </div>
       <form
         method="post"
         onSubmit={handleSubmit}
-        className="mx-auto max-w-4xl "
+        className="mx-auto max-w-4xl mt-4 "
       >
         <Heading>Create new event</Heading>
         <Divider className="my-10 mt-6" />

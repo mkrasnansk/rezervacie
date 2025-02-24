@@ -84,7 +84,11 @@ export const EventsForSubject = ({ id, subject }) => {
         />
       </div>
       <Subheading className="mt-12">Events</Subheading>
-      {!events.length ? <NoEvents /> : <EventsTable events={events} />}
+      {!events.length ? (
+        <NoEvents />
+      ) : (
+        <EventsTable subjectId={id} events={events} mutate={() => mutate()} />
+      )}
     </>
   );
 };

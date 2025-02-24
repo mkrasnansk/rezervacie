@@ -26,7 +26,7 @@ export const Upload = ({ setId }) => {
   }
 
   return (
-    <div className="flex   rounded-lg ">
+    <div className="flex items-center  rounded-lg ">
       <CldUploadButton
         options={{ multiple: true }}
         uploadPreset={cloudPresetName}

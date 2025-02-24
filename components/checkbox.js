@@ -58,7 +58,6 @@ const base = [
   'dark:border-white/15 dark:group-data-checked:border-white/5 dark:group-data-hover:group-data-checked:border-white/5 dark:group-data-hover:border-white/30',
   // Inner highlight shadow
   'after:absolute after:inset-0 after:rounded-[calc(0.3125rem-1px)] after:shadow-[inset_0_1px_--theme(--color-white/15%)]',
-  'dark:after:-inset-px dark:after:hidden dark:after:rounded-[0.3125rem] dark:group-data-checked:after:block',
   // Focus ring
   'group-data-focus:outline group-data-focus:outline-2 group-data-focus:outline-offset-2 group-data-focus:outline-blue-500',
   // Disabled state
@@ -135,7 +134,7 @@ export const Checkbox = forwardRef(function Checkbox(
       <span className={clsx([base, colors[color]])}>
         <svg
           className={cn(
-            "size-4   group-data-checked:opacity-100 sm:h-3.5 sm:w-3.5   bg-secondary-900 border border-secondary-800/20",
+            "size-4   group-data-checked:opacity-100 sm:h-3.5 sm:w-3.5   bg-secondary-800 rounded-sm ",
             !checkedState ? "opacity-0" : "opacity-100"
           )}
           viewBox="0 0 14 14"

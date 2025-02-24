@@ -25,7 +25,7 @@ export const FavoriteSubjects = ({ subjects }) => {
                   aria-hidden="true"
                 >
                   {!subject.subject_logo_path && (
-                    <div className="w-full bg-secondary-900/20 md:bg-secondary-950 aspect-square rounded-lg shadow-sm "></div>
+                    <div className="w-full max-w-[200px] bg-secondary-900/20 md:bg-secondary-950 aspect-square rounded-lg shadow-sm "></div>
                   )}
                   {!!subject.subject_logo_path && (
                     <CldImageDefault

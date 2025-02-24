@@ -28,7 +28,7 @@ export const EventsTable = ({ events }) => {
           <TableHeader>Available</TableHeader>
           <TableHeader className="text-right">Places</TableHeader>
           <TableHeader className="">
-            <div className="flex justify-center ">
+            <div className="flex justify-end me-5">
               <Cog6ToothIcon className="size-5 " />
             </div>
           </TableHeader>
@@ -93,14 +93,20 @@ export const EventsTable = ({ events }) => {
               {event.capacity}
             </TableCell>
             <TableCell className="text-right text-secondary-400">
-              <div className="flex gap-2 justify-end">
-                <NextLink href={`/event/${event.event_id}/detail`}>
-                  <EyeIcon className="size-5 text-lime-500" />
-                </NextLink>
-                <Divider className="border-t-0 border-l h-5" />
-                <NextLink href={`/event/${event.event_id}/create`}>
-                  <PencilIcon className="size-5 text-lime-500" />
-                </NextLink>
+              <div className="flex gap-2 justify-end ">
+                <div>
+                  <NextLink href={`/event/${event.event_id}/detail`}>
+                    <EyeIcon className="size-5 text-lime-500" />
+                  </NextLink>
+                </div>
+                <div>
+                  <Divider className="border-t-0 border-l h-5" />
+                </div>
+                <div>
+                  <NextLink href={`/event/${event.event_id}/create`}>
+                    <PencilIcon className="size-5 text-lime-500" />
+                  </NextLink>
+                </div>
               </div>
             </TableCell>
           </TableRow>

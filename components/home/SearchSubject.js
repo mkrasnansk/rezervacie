@@ -62,7 +62,7 @@ export const SearchSubject = () => {
         <div className="flex flex-col md:flex-row gap-4">
           <div>
             <InputGroup>
-              <MagnifyingGlassIcon className="size-5 text-primary" />
+              <MagnifyingGlassIcon className="size-5 text-brand-500" />
               <Input
                 name="search"
                 onChange={handleSearching}
@@ -73,7 +73,10 @@ export const SearchSubject = () => {
             </InputGroup>
           </div>
           <div>
-            <Select name="sort_by">
+            <Select
+              name="sort_by"
+              className="w-36 py-[8px] bg-secondary-950/10 border border-secondary-100/20 "
+            >
               <option value="name">Sort by name</option>
               <option value="date">Sort by date</option>
               <option value="status">Sort by status</option>

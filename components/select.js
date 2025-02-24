@@ -28,7 +28,7 @@ export const Select = forwardRef(function Select(
       {!multiple && (
         <span className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
           <svg
-            className="size-5 stroke-secondary-500 group-has-data-disabled:stroke-secondary-600 sm:size-4  forced-colors:stroke-[CanvasText]"
+            className="size-5 stroke-brand-500 group-has-data-disabled:stroke-secondary-600 sm:size-4  forced-colors:stroke-[CanvasText]"
             viewBox="0 0 16 16"
             aria-hidden="true"
             fill="none"

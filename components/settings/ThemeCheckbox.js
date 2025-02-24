@@ -19,7 +19,7 @@ export const ThemeCheckbox = () => {
     <div>
       <CheckboxField>
         <Checkbox
-          className="dark:stroke-lime-300 shadow rounded"
+          className="stroke-lime-500 "
           name="available"
           onChange={handleToggleTheme}
           defaultChecked={mounted}

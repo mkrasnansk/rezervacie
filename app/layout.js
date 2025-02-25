@@ -3,6 +3,7 @@ import "./globals.css";
 
 import { Providers } from "./Providers";
 import { getSession } from "./api/auth/auth";
+import { classNames } from "@/utils/utils";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,7 +24,12 @@ export default async function RootLayout({ children }) {
   const session = await getSession();
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      style={{ colorScheme: "light" }}
+      className={classNames(geistSans.variable, "light")}
+    >
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >

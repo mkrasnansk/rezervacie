@@ -10,6 +10,8 @@ import { Heading, Subheading } from "../heading";
 import { Stat } from "../stat";
 import { EventsTable } from "./EventsTable";
 import { NoEvents } from "./NoEvents";
+import { NextLink } from "../NextLink";
+import { ChevronLeftIcon } from "@heroicons/react/16/solid";
 
 export const EventsForSubject = ({ id, subject }) => {
   const router = useRouter();
@@ -29,7 +31,16 @@ export const EventsForSubject = ({ id, subject }) => {
   if (error) return <div>Error</div>;
 
   return (
-    <>
+    <div>
+      <div className="max-lg:hidden ">
+        <NextLink
+          href={`/events`}
+          className="inline-flex items-center gap-2 text-sm/6 text-zinc-500 dark:text-zinc-400"
+        >
+          <ChevronLeftIcon className="size-4 fill-zinc-400 dark:fill-zinc-500" />
+          Events
+        </NextLink>
+      </div>
       <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-wrap items-center gap-6">
           <div className="w-32 shrink-0">
@@ -89,6 +100,6 @@ export const EventsForSubject = ({ id, subject }) => {
       ) : (
         <EventsTable subjectId={id} events={events} mutate={() => mutate()} />
       )}
-    </>
+    </div>
   );
 };

@@ -84,10 +84,13 @@ export const ListSubjects = () => {
 
   return (
     <div>
-      {noData && (
-        <div className="flex mt-10 justify-center">
-          <Badge color={"orange"}>No data found</Badge>
-        </div>
+      {!!noData && (
+        <>
+          <div className="flex mt-10 justify-center">
+            <Badge color={"secondary"}>No data found</Badge>
+          </div>
+          <Divider />
+        </>
       )}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mt-10">
         {events.map((event, index) => (
@@ -112,7 +115,7 @@ export const ListSubjects = () => {
                 )}
               </NextLink>
               <div className="mt-4 space-y-1.5">
-                <div className="text-lg font-semibold">
+                <div className="text-lg font-semibold text-secondary-100">
                   <NextLink href={`events/${event.subject_id}`}>
                     {event.name}
                   </NextLink>

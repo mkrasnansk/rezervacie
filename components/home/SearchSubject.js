@@ -75,7 +75,7 @@ export const SearchSubject = () => {
           <div>
             <Select
               name="sort_by"
-              className="w-36 py-[8px] bg-secondary-950/10 border border-secondary-100/20 "
+              className="w-36 py-[9px] bg-secondary-950/10 border  border-secondary-800 text-base/6 text-secondary-200 placeholder:text-secondary-500"
             >
               <option value="name">Sort by name</option>
               <option value="date">Sort by date</option>

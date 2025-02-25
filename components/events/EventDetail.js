@@ -10,17 +10,17 @@ import { ChevronLeftIcon } from "@heroicons/react/16/solid";
 
 export const EventDetail = ({ id, event }) => {
   return (
-    <div className="mt-4 ">
-      <div className="max-lg:hidden">
+    <div className="">
+      <div className="max-lg:hidden ">
         <NextLink
           href={`/events/${id}`}
-          className="inline-flex items-center gap-2 text-sm/6 text-zinc-500 dark:text-zinc-400"
+          className="inline-flex items-center gap-2 text-sm/6  text-zinc-500 dark:text-zinc-400"
         >
           <ChevronLeftIcon className="size-4 fill-zinc-400 dark:fill-zinc-500" />
           Events
         </NextLink>
       </div>
-      <div className="flex items-center justify-between bgb">
+      <div className="flex items-center justify-between mt-4 ">
         <div className="flex gap-6 py-6">
           <div className="space-y-1.5">
             <div className="text-lg/6 font-semibold text-secondary-50">

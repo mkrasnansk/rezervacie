@@ -64,6 +64,6 @@ module.exports = {
       },
     },
     plugins: [],
-    darkMode: "class",
+    darkMode: ["class"], // Enables dark mode using "class" strategy
   },
 };

@@ -33,7 +33,9 @@ export const Favorites = ({ events, subjects }) => {
   return (
     <div>
       <Heading>My Subjects</Heading>
-      {!!data.subjects.length && <FavoriteSubjects subjects={data.subjects} />}
+      {!!data.subjects.length && (
+        <FavoriteSubjects subjects={data.subjects} mutate={() => mutate()} />
+      )}
       <Divider />
       <div className="mt-10">
         <Heading>My Events</Heading>

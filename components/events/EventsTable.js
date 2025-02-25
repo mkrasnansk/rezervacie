@@ -16,10 +16,11 @@ import {
   TableHeader,
   TableRow,
 } from "../table";
+import { HeartIcon } from "@heroicons/react/16/solid";
+import { TheIcon } from "../TheIcon";
 
 export const EventsTable = ({ subjectId, events, mutate }) => {
   const handleDeleteSubjectEvent = (eventId) => {
-
     fetch("/api/event/delete", {
       method: "POST",
       headers: {
@@ -30,11 +31,15 @@ export const EventsTable = ({ subjectId, events, mutate }) => {
       mutate();
     });
   };
+  const handleSubscribeSubjectEvent = (eventId) => {
+    console.log("Subscribed");
+  };
 
   return (
     <Table className="mt-4 [--gutter:--spacing(6)] lg:[--gutter:--spacing(10)]">
       <TableHead>
         <TableRow>
+          <TableHeader>Subscribe</TableHeader>
           <TableHeader>#ID</TableHeader>
           <TableHeader>Event name</TableHeader>
           <TableHeader>Date</TableHeader>
@@ -55,6 +60,19 @@ export const EventsTable = ({ subjectId, events, mutate }) => {
             href={event.url}
             title={`Order #${event.event_id}`}
           >
+            <TableCell className="text-secondary-50">
+              <Button
+                type="button"
+                className="bg-transparent p-0"
+                onClick={() => handleSubscribeSubjectEvent(event.event_id)}
+              >
+                <TheIcon
+                  icon="HeartIcon"
+                  type="outline"
+                  className="size-5 text-red-500"
+                />
+              </Button>
+            </TableCell>
             <TableCell className="text-secondary-50">
               {event.event_id}
             </TableCell>

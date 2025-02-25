@@ -76,7 +76,11 @@ export const MainLayout = ({ children }) => {
                 </DropdownItem>
                 <DropdownDivider />
                 <DropdownItem href="#">
-                  <Avatar slot="icon" src="" className="size-5 text-secondary-300" />
+                  <Avatar
+                    slot="icon"
+                    src=""
+                    className="size-5 text-secondary-300"
+                  />
                   <DropdownLabel>Catalyst</DropdownLabel>
                 </DropdownItem>
                 <DropdownItem href="#">
@@ -106,9 +110,9 @@ export const MainLayout = ({ children }) => {
                 <Square2StackIcon className="size-5 text-secondary-300" />
                 <SidebarLabel>My</SidebarLabel>
               </SidebarItem>
-              <SidebarItem href="/orders" char="/orders">
+              <SidebarItem href="/performances" char="/orders">
                 <TicketIcon className="size-5 text-secondary-300" />
-                <SidebarLabel>Orders</SidebarLabel>
+                <SidebarLabel>Events</SidebarLabel>
               </SidebarItem>
               <SidebarItem href="/settings" char="/settings">
                 <Cog6ToothIcon className="size-5 text-secondary-300" />

@@ -12,7 +12,21 @@ import {
 } from "../dropdown";
 import { EllipsisVerticalIcon } from "@heroicons/react/24/outline";
 
-export const FavoriteSubjects = ({ subjects }) => {
+export const FavoriteSubjects = ({ subjects, mutate }) => {
+  const handleUnsuscribe = (id) => {
+    fetch("/api/user/delete/favoriteSubject", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(id),
+    }).then((res) => {
+      if (res.status === 200) {
+        mutate();
+      }
+    });
+  };
+
   return (
     <div>
       <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-2">

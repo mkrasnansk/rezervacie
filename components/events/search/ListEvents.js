@@ -26,7 +26,6 @@ export const ListEvents = () => {
   const searchListData = useSelector((state) => state.eventsSearch.list);
 
   useEffect(() => {
-    console.log(searchListData);
 
     if (searchListData.length) {
       setNoData(false);

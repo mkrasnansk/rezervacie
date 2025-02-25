@@ -1,10 +1,6 @@
-import { Heading } from "@/components/heading";
+import { PageEvents } from "@/components/events/search/PageEvents";
 
 const page = async () => {
-  return (
-    <>
-      <Heading>Good afternoon, Orders</Heading>
-    </>
-  );
+  return <PageEvents />;
 };
 export default page;

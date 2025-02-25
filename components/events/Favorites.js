@@ -12,20 +12,6 @@ export const Favorites = ({ events, subjects }) => {
     fetcher
   );
 
-  const handleUnsuscribe = (id) => {
-    fetch("/api/user/delete/favoriteSubject", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(id),
-    }).then((res) => {
-      if (res.status === 200) {
-        mutate();
-      }
-    });
-  };
-
   if (isLoading) return <div>Loading...</div>;
   if (error) return <div>Error</div>;
   if (data.status) return <div>No data</div>;
@@ -39,7 +25,9 @@ export const Favorites = ({ events, subjects }) => {
       <Divider />
       <div className="mt-10">
         <Heading>My Events</Heading>
-        {!!data.events.length && <FavoriteEvents events={data.events} />}
+        {!!data.events.length && (
+          <FavoriteEvents events={data.events} mutate={() => mutate()} />
+        )}
       </div>
     </div>
   );

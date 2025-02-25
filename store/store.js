@@ -6,7 +6,7 @@ import rootReducer from "./reducer";
 const persistConfig = {
   key: "root",
   storage: storage,
-  whitelist: ["subjectsSearch"],
+  whitelist: ["subjectsSearch", "eventsSearch"],
   blacklist: ["subjectsState"],
 };
 const persistedReducer = persistReducer(persistConfig, rootReducer);

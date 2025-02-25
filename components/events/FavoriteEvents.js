@@ -12,7 +12,22 @@ import {
 import { EllipsisVerticalIcon } from "@heroicons/react/24/outline";
 import dayjs from "dayjs";
 
-export const FavoriteEvents = ({ events }) => {
+export const FavoriteEvents = ({ events, mutate }) => {
+
+  const handleUnsuscribe = (id) => {
+    fetch("/api/user/delete/favoriteEvent", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(id),
+    }).then((res) => {
+      if (res.status === 200) {
+        mutate();
+      }
+    });
+  };
+
   return (
     <div>
       <ul className="mt-10">
@@ -82,11 +97,13 @@ export const FavoriteEvents = ({ events }) => {
                     <EllipsisVerticalIcon className="size-5" />
                   </DropdownButton>
                   <DropdownMenu anchor="bottom end">
-                    <DropdownItem href={`events/${event.subject_id}`}>
+                    <DropdownItem
+                      href={`event/${event.subject_id}/detail/${event.event_id}`}
+                    >
                       View
                     </DropdownItem>
                     <DropdownItem
-                      onClick={() => handleUnsuscribe(event.subject_id)}
+                      onClick={() => handleUnsuscribe(event.event_id)}
                     >
                       Unsuscribe
                     </DropdownItem>

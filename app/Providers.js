@@ -5,8 +5,6 @@ import { ThemeProvider } from "next-themes";
 import { ReduxProvider } from "./ReduxProvider";
 
 export const Providers = ({ session, locale, children }) => {
-  const localTheme = localStorage.theme;
-  console.log(localTheme);
   
   return (
     <ThemeProvider attribute="class" defaultTheme="light" >

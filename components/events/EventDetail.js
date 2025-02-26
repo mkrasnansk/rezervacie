@@ -7,6 +7,8 @@ import dayjs from "dayjs";
 import { Divider } from "../divider";
 import { NextLink } from "../NextLink";
 import { ChevronLeftIcon } from "@heroicons/react/16/solid";
+import { CalendarReservation } from "../calendar/CalendarReservation";
+import { CTARezervation } from "../calendar/CTARezervation";
 
 export const EventDetail = ({ id, event }) => {
   return (
@@ -83,8 +85,13 @@ export const EventDetail = ({ id, event }) => {
         </div>
       </div>
       <Divider />
-      <div>Kalendar</div>
-      <div>Rezervacia CTA</div>
+      <div className="my-4">
+        <CTARezervation />
+      </div>
+      <Divider />
+      <div>
+        <CalendarReservation />
+      </div>
     </div>
   );
 };

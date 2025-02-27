@@ -1,7 +1,7 @@
 "use client";
 import dayjs from "dayjs";
 import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/16/solid";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
 import {
   handleSetCalendarDate,
@@ -36,8 +36,10 @@ export const CalendarReservation = () => {
   const dispatch = useDispatch();
   const [currentMonth, setCurrentMonth] = useState(dayjs());
   const [selectedDate, setSelectedDate] = useState(null);
-  const [reservations, setReservations] = useState([]);
+  // const [reservations, setReservations] = useState([]);
   const [calendarDays, setCalendarDays] = useState(createCalendarDays(dayjs()));
+
+  const reservations = useSelector((state) => state.calendar.reservations);
 
   const handlePreviousMonth = () => {
     setCurrentMonth((prev) => prev.subtract(1, "month"));
@@ -50,9 +52,7 @@ export const CalendarReservation = () => {
     if (date.month() === currentMonth.month()) {
       // Skontrolujeme, či deň patrí do aktuálneho mesiaca, alebo je to "šedý" z predošlého/nasledujúceho
       setSelectedDate(date);
-      console.log(date);
-
-      dispatch(handleSetCalendarDate(date.format("DD.MM.YYYY")));
+      dispatch(handleSetCalendarDate(date.format("YYYY-MM-DD")));
     }
   };
 
@@ -70,23 +70,27 @@ export const CalendarReservation = () => {
   const timeSlots = generateTimeSlots();
 
   // Kontrola, či je konkrétny slot rezervovaný
-  const isSlotReserved = (dateString, time) => {
-    return reservations.some((r) => r.date === dateString && r.time === time);
+  const isSlotReserved = (datetime) => {
+    if (reservations.length) {
+      const reservation = reservations.find((r) => r.datetime === datetime);
+      if (reservation) {
+        return true;
+      }
+    }
+    return false;
   };
 
   // Rezervácia slotu
   const handleReserveSlot = (time) => {
     if (!selectedDate) return;
-
     const dateString = selectedDate.format("YYYY-MM-DD");
+    const datetime = dayjs(`${dateString} ${time}`).format("YYYY-MM-DD HH:mm");
     // Overíme, či už nie je rezervovaný
-    if (isSlotReserved(dateString, time)) {
+
+    if (isSlotReserved(datetime)) {
       return;
     }
     // Uložíme do state
-    const newReservation = { date: dateString, time };
-    setReservations([...reservations, newReservation]);
-
     dispatch(handleSetCalendarTime(time));
   };
 
@@ -164,7 +168,10 @@ export const CalendarReservation = () => {
               const dateString = selectedDate
                 ? selectedDate.format("YYYY-MM-DD")
                 : null;
-              const isReserved = dateString && isSlotReserved(dateString, time);
+              const datetime = dayjs(`${dateString} ${time}`).format(
+                "YYYY-MM-DD HH:mm"
+              );
+              const isReserved = dateString && isSlotReserved(datetime);
               return (
                 <option key={time} value={time} disabled={isReserved}>
                   {time}
@@ -178,11 +185,12 @@ export const CalendarReservation = () => {
         <div className="mt-4">
           <h2 className="font-semibold">Všetky rezervácie:</h2>
           <ul className="list-disc list-inside">
-            {reservations.map((r, i) => (
-              <li key={i}>
-                {r.date} - {r.time}
-              </li>
-            ))}
+            {!!reservations.length &&
+              reservations.map((r, i) => (
+                <li key={i}>
+                  {r.date} - {r.time}
+                </li>
+              ))}
           </ul>
         </div>
       </div>

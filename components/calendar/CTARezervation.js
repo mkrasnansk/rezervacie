@@ -1,11 +1,28 @@
 "use client";
 import React from "react";
 import { Button } from "../button";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Badge } from "../badge";
+import { handleAddReservation } from "@/store/features/calendar/calendarSlice";
+import dayjs from "dayjs";
 
 export const CTARezervation = () => {
+  const dispatch = useDispatch();
   const choices = useSelector((state) => state.calendar.choices);
+
+  const handleRezervation = () => {
+
+    dispatch(
+      handleAddReservation({
+        date: dayjs(choices.date).format("YYYY-MM-DD"),
+        time: choices.time,
+        datetime: dayjs(`${choices.date} ${choices.time}`).format(
+          "YYYY-MM-DD HH:mm"
+        ),
+      })
+    );
+  };
+
   return (
     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
       <div className="flex flex-col md:flex-row gap-8">
@@ -29,7 +46,9 @@ export const CTARezervation = () => {
         </div>
       </div>
       <div>
-        <Button>Rezervovať</Button>
+        <Button type="button" onClick={handleRezervation}>
+          Rezervovať
+        </Button>
       </div>
     </div>
   );

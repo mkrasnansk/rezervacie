@@ -1,4 +1,5 @@
 "use client";
+
 import { Divider } from "../divider";
 import { Heading, Subheading } from "../heading";
 import { Text } from "../text";
@@ -11,66 +12,91 @@ import { cn } from "@/utils/utils";
 import { Select } from "../select";
 import { NextLink } from "../NextLink";
 import { ChevronLeftIcon } from "@heroicons/react/16/solid";
+import { Checkbox, CheckboxField } from "../checkbox";
+import { Label } from "@/components/fieldset";
+import { OpeningHours } from "./OpeningHours";
+import { DescriptionFormFieldSection } from "../DescriptionFormFieldSection";
 
 export const EventCreate = ({ id }) => {
   const router = useRouter();
   const [errorState, setErrorState] = useState("");
+
+  // Prepínač, či chceme vyplniť otváracie hodiny
+  const [useOpeningHours, setUseOpeningHours] = useState(false);
 
   const handleSubmit = (event) => {
     event.preventDefault();
     const data = new FormData(event.target);
     const formData = Object.fromEntries(data.entries());
 
-    const requiredFields = [
-      "name",
-      "description",
-      "start_time",
-      "capacity",
-      "performer",
-      "available",
-    ];
-    for (const field of requiredFields) {
-      if (!formData[field]) {
-        setErrorState(`Please fill out the ${field} field.`);
-        return;
-      } else {
-        setErrorState("OK");
+    // Ak NEpoužívame weekly opening hours, vyžadujeme start_time
+    if (!useOpeningHours) {
+      const requiredFields = ["name", "description", "performer", "available"];
+      // Pridáme start_time ako povinný, ak nepoužívame opening hours
+      requiredFields.push("start_time");
+
+      for (const field of requiredFields) {
+        if (!formData[field]) {
+          setErrorState(`Please fill out the ${field} field.`);
+          return;
+        }
+      }
+    } else {
+      // Ak POUŽÍVAME otváracie hodiny, zmysel má aspoň 1 deň vyplniť
+      // Minimálna kontrola (voliteľné, prispôsob si podľa potrieb)
+      const requiredFields = ["name", "description", "performer", "available"];
+      for (const field of requiredFields) {
+        if (!formData[field]) {
+          setErrorState(`Please fill out the ${field} field.`);
+          return;
+        }
       }
     }
+
+    setErrorState("OK");
+
+    // Posielame všetko do /api/event/create
     fetch(`/api/event/create`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ ...formData, id: id }),
-    });
-    router.push(`/events/${id}`);
+      body: JSON.stringify({ ...formData, id, useOpeningHours }),
+    })
+      .then(() => {
+        router.push(`/events/${id}`);
+      })
+      .catch((err) => {
+        console.error("Error:", err);
+        setErrorState("Error while creating event");
+      });
   };
 
   return (
-    <div className=" ">
+    <div>
       <div className="max-lg:hidden">
         <NextLink
           href={`/events/${id}`}
-          className="inline-flex items-center gap-2 text-sm/6 text-zinc-500 dark:text-zinc-400"
+          className="inline-flex items-center gap-2 text-sm/6 text-secondary-500 dark:text-secondary-400"
         >
-          <ChevronLeftIcon className="size-4 fill-zinc-400 dark:fill-zinc-500" />
+          <ChevronLeftIcon className="size-4 fill-secondary-400 dark:fill-secondary-500" />
           Events
         </NextLink>
       </div>
+
       <form
         method="post"
         onSubmit={handleSubmit}
-        className="mx-auto max-w-4xl mt-4 "
+        className="mx-auto max-w-4xl mt-4"
       >
         <Heading>Create new event</Heading>
         <Divider className="my-10 mt-6" />
 
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-          <div className="space-y-1">
-            <Subheading>Event Name</Subheading>
-            <Text>This will be displayed on your public profile.</Text>
-          </div>
+          <DescriptionFormFieldSection
+            heading="Event Name"
+            description="This will be displayed on your public profile."
+          />
           <div>
             <Input aria-label="Event Name" name="name" />
           </div>
@@ -79,13 +105,10 @@ export const EventCreate = ({ id }) => {
         <Divider className="my-10" soft />
 
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-          <div className="space-y-1">
-            <Subheading>Event Description</Subheading>
-            <Text>
-              This will be displayed on your public profile. Maximum 240
-              characters.
-            </Text>
-          </div>
+          <DescriptionFormFieldSection
+            heading="Event Description"
+            description="This will be displayed on your public profile. Maximum 240 characters."
+          />
           <div>
             <Textarea aria-label="Event Description" name="description" />
           </div>
@@ -93,31 +116,54 @@ export const EventCreate = ({ id }) => {
 
         <Divider className="my-10" soft />
 
+        {/* Prepínač "Use weekly opening hours" */}
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-          <div className="space-y-1">
-            <Subheading>Start Time</Subheading>
-            <Text>Specify the start time of the event.</Text>
-          </div>
-          <div className="space-y-4">
-            <Input
-              type="datetime-local"
-              aria-label="Start Time"
-              name="start_time"
-            />
-            {/* <CheckboxField>
-                    <Checkbox name="email_is_public" defaultChecked />
-                    <Label>Show email on public profile</Label>
-                  </CheckboxField> */}
+          <DescriptionFormFieldSection
+            heading="Use Weekly Opening Hours"
+            description="If checked, you'll define opening hours for each day. If not, you must specify a start time."
+          />
+          <div className="flex items-center space-x-3">
+            <CheckboxField>
+              <Checkbox
+                id="useOpeningHours"
+                className="stroke-lime-500 "
+                name="useOpeningHours"
+                onChange={(e) => setUseOpeningHours(e)}
+              />
+              <Label htmlFor="useOpeningHours">Enable Weekly Hours</Label>
+            </CheckboxField>
           </div>
         </section>
 
         <Divider className="my-10" soft />
 
+        {/* Ak nepoužívame opening hours, zobrazíme start_time */}
+        {!useOpeningHours && (
+          <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            <DescriptionFormFieldSection
+              heading="Start Time"
+              description="Specify the exact start time of the event."
+            />
+            <div className="space-y-4">
+              <Input
+                type="datetime-local"
+                aria-label="Start Time"
+                name="start_time"
+              />
+            </div>
+          </section>
+        )}
+
+        {/* Ak používame opening hours, zobrazíme polia na jednotlivé dni */}
+        {useOpeningHours && <OpeningHours />}
+
+        <Divider className="my-10" soft />
+
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2 w-full">
-          <div className="space-y-1">
-            <Subheading>Capacity</Subheading>
-            <Text>Specify the capacity of the event.</Text>
-          </div>
+          <DescriptionFormFieldSection
+            heading="Capacity"
+            description="Specify the capacity of the event."
+          />
           <div>
             <Input
               className="w-[400px]"
@@ -129,11 +175,13 @@ export const EventCreate = ({ id }) => {
         </section>
 
         <Divider className="my-10" soft />
+
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2 w-full">
-          <div className="space-y-1">
-            <Subheading>Performer</Subheading>
-            <Text>Specify the performer of the event.</Text>
-          </div>
+          <DescriptionFormFieldSection
+            heading="Performer"
+            description="Specify the performer of the event."
+          />
+
           <div>
             <Input
               className="w-[400px]"
@@ -146,10 +194,10 @@ export const EventCreate = ({ id }) => {
         <Divider className="my-10" soft />
 
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2 w-full">
-          <div className="space-y-1">
-            <Subheading>Available</Subheading>
-            <Text>Specify the availability of the event.</Text>
-          </div>
+          <DescriptionFormFieldSection
+            heading="Available"
+            description="Specify the availability of the event."
+          />
           <div>
             <Select
               className="w-[230px]"
@@ -157,19 +205,9 @@ export const EventCreate = ({ id }) => {
               name="available"
               defaultValue="1"
             >
-              <optgroup className="bg-secondary-950 hover:bg-secondary-300 ">
-                <option
-                  className="bg-secondary-950  hover:bg-secondary-300"
-                  value="1"
-                >
-                  Open
-                </option>
-                <option
-                  className="bg-secondary-950  hover:bg-secondary-300"
-                  value="0"
-                >
-                  Closed
-                </option>
+              <optgroup>
+                <option value="1">Open</option>
+                <option value="0">Closed</option>
               </optgroup>
             </Select>
           </div>
@@ -182,8 +220,8 @@ export const EventCreate = ({ id }) => {
               errorState === "OK" ? "text-green-500" : "text-red-500"
             )}
           >
-            {errorState}
-          </span>{" "}
+            {errorState !== "OK" && errorState !== "" ? errorState : ""}
+          </span>
           <Button type="button" onClick={() => router.push(`/events/${id}`)}>
             Close
           </Button>

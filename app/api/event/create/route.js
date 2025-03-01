@@ -5,6 +5,7 @@ export async function POST(request) {
 
   try {
     const data = await eventInsert(body);
+    console.log(data, "data");
 
     return Response.json(data);
   } catch (error) {

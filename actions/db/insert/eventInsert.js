@@ -5,19 +5,21 @@ export const eventInsert = async (data) => {
   if (!db) {
     return { message: "Error", status: 500 };
   }
-  const { id, name, description, start_time, capacity, performer, available } =
-    data;
-  const props = [
-    id,
-    name,
-    description,
-    start_time,
-    capacity,
-    performer,
-    available,
-  ];
-
   try {
+    const { id, name, description, performer, available } = data;
+    const start = !!data.start_time ? data.start_time : null;
+    const capacity = !!data.capacity ? data.capacity : null;
+    const props = [
+      id,
+      name,
+      description,
+      start,
+      capacity,
+      performer,
+      available,
+    ];
+    console.log(props);
+
     const [result, fields] = await db.query(
       `CALL event_insert(?)
         `,
@@ -25,9 +27,11 @@ export const eventInsert = async (data) => {
     );
 
     await db.end();
+    console.log(result);
 
     return { status: 200, message: "Success" };
   } catch (error) {
+    console.log(error);
     await db.end();
 
     return { message: "Error", status: 500 };

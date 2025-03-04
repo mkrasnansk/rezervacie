@@ -88,12 +88,18 @@ export const EventsTable = ({ subjectId, events, mutate }) => {
             </TableCell>
             <TableCell className="">
               <div className="flex flex-col">
-                <div className="text-secondary-400">
-                  {dayjs(event.start_datetime).format("DD. MM. YYYY")}
-                </div>
-                <div className="text-base/6 font-semibold text-secondary-50">
-                  {dayjs(event.start_datetime).format("HH:MM")}
-                </div>
+                {!!event.openHours ? (
+                  <div className="text-secondary-400">otvaracie hodiny</div>
+                ) : (
+                  <>
+                    <div className="text-secondary-400">
+                      {dayjs(event.start_datetime).format("DD. MM. YYYY")}
+                    </div>
+                    <div className="text-base/6 font-semibold text-secondary-50">
+                      {dayjs(event.start_datetime).format("HH:MM")}
+                    </div>
+                  </>
+                )}
               </div>
             </TableCell>
             <TableCell>

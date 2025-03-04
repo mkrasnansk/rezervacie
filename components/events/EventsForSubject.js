@@ -29,6 +29,7 @@ export const EventsForSubject = ({ id, subject }) => {
 
   if (isLoading) return <div>Loading...</div>;
   if (error) return <div>Error</div>;
+  console.log(events);
 
   return (
     <div>

@@ -9,8 +9,19 @@ import { NextLink } from "../NextLink";
 import { ChevronLeftIcon } from "@heroicons/react/16/solid";
 import { CalendarReservation } from "../calendar/CalendarReservation";
 import { CTARezervation } from "../calendar/CTARezervation";
+import useSWR from "swr";
+import { fetcher } from "@/utils/utils";
+import { OpenHoursDetail } from "./OpenHoursDetail";
 
-export const EventDetail = ({ id, event }) => {
+export const EventDetail = ({ id, event, hours }) => {
+  // const {
+  //   data: events,
+  //   error,
+  //   isLoading,
+  //   mutate,
+  //   isValidating,
+  // } = useSWR(`/api/subject/events/${id}`, fetcher);
+
   return (
     <div className="">
       <div className="max-lg:hidden ">
@@ -31,32 +42,36 @@ export const EventDetail = ({ id, event }) => {
             <div className="text-base/6 text-secondary-500">
               {event.description}
             </div>
-            <div className="flex gap-1">
-              <Badge
-                className="md:text-base/6"
-                color={
-                  dayjs(event.start_datetime).isBefore(dayjs(), "day")
-                    ? "secondary"
-                    : !!event.is_available
-                    ? "lime"
-                    : "secondary"
-                }
-              >
-                {dayjs(event.start_datetime).format("DD. MM. YYYY")}
-              </Badge>
-              <Badge
-                className="md:text-base/6"
-                color={
-                  dayjs(event.start_datetime).isBefore(dayjs(), "day")
-                    ? "secondary"
-                    : !!event.is_available
-                    ? "lime"
-                    : "secondary"
-                }
-              >
-                {dayjs(event.start_datetime).format("HH:mm")}
-              </Badge>
-            </div>
+            {!event.start_datetime ? (
+              <OpenHoursDetail hours={hours} available={event.is_available} />
+            ) : (
+              <div className="flex gap-1">
+                <Badge
+                  className="md:text-base/6"
+                  color={
+                    dayjs(event.start_datetime).isBefore(dayjs(), "day")
+                      ? "secondary"
+                      : !!event.is_available
+                      ? "lime"
+                      : "secondary"
+                  }
+                >
+                  {dayjs(event.start_datetime).format("DD. MM. YYYY")}
+                </Badge>
+                <Badge
+                  className="md:text-base/6"
+                  color={
+                    dayjs(event.start_datetime).isBefore(dayjs(), "day")
+                      ? "secondary"
+                      : !!event.is_available
+                      ? "lime"
+                      : "secondary"
+                  }
+                >
+                  {dayjs(event.start_datetime).format("HH:mm")}
+                </Badge>
+              </div>
+            )}
           </div>
         </div>
         <div className="flex items-center gap-4">
@@ -86,11 +101,11 @@ export const EventDetail = ({ id, event }) => {
       </div>
       <Divider />
       <div className="my-4">
-        <CTARezervation />
+        <CTARezervation available={event.is_available} />
       </div>
       <Divider />
       <div>
-        <CalendarReservation />
+        <CalendarReservation hours={hours} available={event.is_available} />
       </div>
     </div>
   );

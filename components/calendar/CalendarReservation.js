@@ -2,11 +2,12 @@
 import dayjs from "dayjs";
 import { ArrowLeftIcon, ArrowRightIcon } from "@heroicons/react/16/solid";
 import { useDispatch, useSelector } from "react-redux";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   handleSetCalendarDate,
   handleSetCalendarTime,
 } from "@/store/features/calendar/calendarSlice";
+import { SelectTime } from "./SelectTime";
 
 const createCalendarDays = (currentMonth) => {
   const startOfMonth = currentMonth.startOf("month");
@@ -32,14 +33,15 @@ const createCalendarDays = (currentMonth) => {
   return calendarDays;
 };
 
-export const CalendarReservation = () => {
+export const CalendarReservation = ({ hours, available }) => {
   const dispatch = useDispatch();
   const [currentMonth, setCurrentMonth] = useState(dayjs());
   const [selectedDate, setSelectedDate] = useState(null);
-  // const [reservations, setReservations] = useState([]);
   const [calendarDays, setCalendarDays] = useState(createCalendarDays(dayjs()));
 
-  const reservations = useSelector((state) => state.calendar.reservations);
+  useEffect(() => {
+    setCalendarDays(createCalendarDays(currentMonth));
+  }, [currentMonth]);
 
   const handlePreviousMonth = () => {
     setCurrentMonth((prev) => prev.subtract(1, "month"));
@@ -49,7 +51,13 @@ export const CalendarReservation = () => {
   };
 
   const handleSelectDate = (date) => {
-    if (date.month() === currentMonth.month()) {
+    const today = dayjs().startOf("day");
+    if (
+      date.month() === currentMonth.month() &&
+      isDayOpen(date) &&
+      available &&
+      dayjs(date).isAfter(today)
+    ) {
       // Skontrolujeme, či deň patrí do aktuálneho mesiaca, alebo je to "šedý" z predošlého/nasledujúceho
       setSelectedDate(date);
       dispatch(handleSetCalendarDate(date.format("YYYY-MM-DD")));
@@ -57,41 +65,79 @@ export const CalendarReservation = () => {
   };
 
   const generateTimeSlots = () => {
-    const slots = [];
-    let start = dayjs(`${currentMonth.format("YYYY-MM-DD")} 07:00`);
-    const end = dayjs(`${currentMonth.format("YYYY-MM-DD")} 21:00`);
+    if (!selectedDate) return [];
 
-    while (start.isBefore(end)) {
-      slots.push(start.format("HH:mm"));
-      start = start.add(15, "minute");
+    const dayOfWeek = selectedDate.day();
+    let start, end;
+
+    switch (dayOfWeek) {
+      case 0:
+        start = hours.monday_open_time;
+        end = hours.monday_close_time;
+        break;
+      case 1:
+        start = hours.tuesday_open_time;
+        end = hours.tuesday_close_time;
+        break;
+      case 2:
+        start = hours.wednesday_open_time;
+        end = hours.wednesday_close_time;
+        break;
+      case 3:
+        start = hours.thursday_open_time;
+        end = hours.thursday_close_time;
+        break;
+      case 4:
+        start = hours.friday_open_time;
+        end = hours.friday_close_time;
+        break;
+      case 5:
+        start = hours.saturday_open_time;
+        end = hours.saturday_close_time;
+        break;
+      case 6:
+        start = hours.sunday_open_time;
+        end = hours.sunday_close_time;
+        break;
+      default:
+        return [];
+    }
+
+    if (!start || !end) return [];
+
+    const slots = [];
+    let current = dayjs(`${selectedDate.format("YYYY-MM-DD")} ${start}`);
+    const endTime = dayjs(`${selectedDate.format("YYYY-MM-DD")} ${end}`);
+
+    while (current.isBefore(endTime)) {
+      slots.push(current.format("HH:mm"));
+      current = current.add(15, "minute");
     }
     return slots;
   };
+
   const timeSlots = generateTimeSlots();
 
-  // Kontrola, či je konkrétny slot rezervovaný
-  const isSlotReserved = (datetime) => {
-    if (reservations.length) {
-      const reservation = reservations.find((r) => r.datetime === datetime);
-      if (reservation) {
-        return true;
-      }
+  const isDayOpen = (day) => {
+    const dayOfWeek = day.day();
+    switch (dayOfWeek) {
+      case 0:
+        return hours.monday_is_open;
+      case 1:
+        return hours.tuesday_is_open;
+      case 2:
+        return hours.wednesday_is_open;
+      case 3:
+        return hours.thursday_is_open;
+      case 4:
+        return hours.friday_is_open;
+      case 5:
+        return hours.saturday_is_open;
+      case 6:
+        return hours.sunday_is_open;
+      default:
+        return 0;
     }
-    return false;
-  };
-
-  // Rezervácia slotu
-  const handleReserveSlot = (time) => {
-    if (!selectedDate) return;
-    const dateString = selectedDate.format("YYYY-MM-DD");
-    const datetime = dayjs(`${dateString} ${time}`).format("YYYY-MM-DD HH:mm");
-    // Overíme, či už nie je rezervovaný
-
-    if (isSlotReserved(datetime)) {
-      return;
-    }
-    // Uložíme do state
-    dispatch(handleSetCalendarTime(time));
   };
 
   return (
@@ -132,6 +178,8 @@ export const CalendarReservation = () => {
             const isSelected =
               selectedDate &&
               day.format("YYYY-MM-DD") === selectedDate.format("YYYY-MM-DD");
+            const isOpen = isDayOpen(day);
+            const isPast = day.isBefore(dayjs().startOf("day"));
             return (
               <div
                 key={idx}
@@ -140,6 +188,21 @@ export const CalendarReservation = () => {
                   cursor-pointer 
                   ${isCurrentMonth ? "" : "bg-secondary-800 text-secondary-500"}
                   ${isSelected ? "bg-brand-500/30 text-brand-400" : ""}
+                  ${
+                    dayjs(new Date()).isSame(day, "day") && isCurrentMonth
+                      ? "border border-brand-700 text-brand-400"
+                      : ""
+                  }
+                  ${
+                    !isOpen || isPast
+                      ? "bg-secondary-800 text-secondary-500 cursor-not-allowed"
+                      : ""
+                  }
+                  ${
+                    !available
+                      ? "bg-secondary-800 text-secondary-500 cursor-not-allowed"
+                      : ""
+                  }
                 `}
               >
                 {day.date()}
@@ -148,52 +211,11 @@ export const CalendarReservation = () => {
           })}
         </div>
       </div>
-
-      <div className="w-full md:w-1/2">
-        <div className="mb-2 text-lg font-semibold">
-          {selectedDate
-            ? `Vybraný dátum: ${selectedDate.format("DD.MM.YYYY")}`
-            : "Žiadny dátum nie je vybraný"}
-        </div>
-
-        <div className="max-w-sm">
-          <label className="block mb-1 font-semibold">Vyberte čas:</label>
-          <select
-            className="border border-secondary-800 p-2 rounded w-full bg-secondary-900 "
-            onChange={(e) => handleReserveSlot(e.target.value)}
-            disabled={!selectedDate}
-          >
-            <option value="">-- Zvoľte čas --</option>
-            {timeSlots.map((time) => {
-              const dateString = selectedDate
-                ? selectedDate.format("YYYY-MM-DD")
-                : null;
-              const datetime = dayjs(`${dateString} ${time}`).format(
-                "YYYY-MM-DD HH:mm"
-              );
-              const isReserved = dateString && isSlotReserved(datetime);
-              return (
-                <option key={time} value={time} disabled={isReserved}>
-                  {time}
-                  {isReserved ? " (obsadené)" : ""}
-                </option>
-              );
-            })}
-          </select>
-        </div>
-
-        <div className="mt-4">
-          <h2 className="font-semibold">Všetky rezervácie:</h2>
-          <ul className="list-disc list-inside">
-            {!!reservations.length &&
-              reservations.map((r, i) => (
-                <li key={i}>
-                  {r.date} - {r.time}
-                </li>
-              ))}
-          </ul>
-        </div>
-      </div>
+      <SelectTime
+        timeSlots={timeSlots}
+        selectedDate={selectedDate}
+        available={available}
+      />
     </div>
   );
 };

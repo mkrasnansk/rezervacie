@@ -5,15 +5,20 @@ export const eventById = async (id) => {
 
   try {
     const [result, fields] = await db.query(
-      `select * from events where event_id = ?;`,
+      `select * from events e
+       where e.event_id = ?;
+       `,
+
       [id]
     );
 
     await db.end();
+    console.log(result);
 
     return result[0];
   } catch (error) {
     await db.end();
+    console.log(error);
 
     return { message: "Error", status: 500 };
   }

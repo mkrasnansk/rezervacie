@@ -27,9 +27,12 @@ export const eventInsert = async (data) => {
     );
 
     await db.end();
-    console.log(result);
+    console.log("-------------------------");
 
-    return { status: 200, message: "Success" };
+    console.log( result[0][0].inserted_event_id);
+    console.log("-------------------------");
+
+    return { status: 200, message: "Success", id: result[0][0].inserted_event_id };
   } catch (error) {
     console.log(error);
     await db.end();

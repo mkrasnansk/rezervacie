@@ -19,8 +19,11 @@ export const SearchBarEvents = () => {
   const search = useRef();
   const idSearch = useRef();
 
+  const [searchVal, setSearchVal] = useState("");
+  const [idVal, setIdVal] = useState("");
+
   const handleSearching = (e) => {
-    idSearch.current.value = "";
+    setSearchVal(e.target.value);
     clearTimeout(search.current);
     search.current = setTimeout(() => {
       fetch(`/api/search/events`, {
@@ -33,11 +36,12 @@ export const SearchBarEvents = () => {
         .then((res) => res.json())
         .then((data) => {
           dispatch(handleSetSearchEvents(data));
+          setIdVal("");
         });
     }, 1000);
   };
   const handleSearchingID = (e) => {
-    search.current.value = "";
+    setIdVal(e.target.value);
     clearTimeout(idSearch.current);
     idSearch.current = setTimeout(() => {
       fetch(`/api/search/events`, {
@@ -50,6 +54,7 @@ export const SearchBarEvents = () => {
         .then((res) => res.json())
         .then((data) => {
           dispatch(handleSetSearchEvents(data));
+          setSearchVal("");
         });
     }, 1000);
   };
@@ -67,6 +72,7 @@ export const SearchBarEvents = () => {
                 onChange={handleSearching}
                 placeholder="Search event title&hellip;"
                 ref={search}
+                value={searchVal}
                 className="bg-transparent  border-none py-0"
               />
             </InputGroup>
@@ -78,6 +84,7 @@ export const SearchBarEvents = () => {
                 onChange={handleSearchingID}
                 placeholder="typing ID&hellip;"
                 ref={idSearch}
+                value={idVal}
                 className="bg-transparent  border-none py-0"
               />
             </InputGroup>

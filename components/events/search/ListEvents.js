@@ -1,7 +1,7 @@
 "use client";
 import { Badge } from "@/components/badge";
 import { Divider } from "@/components/divider";
-import { fetcher } from "@/utils/utils";
+import { cn, fetcher } from "@/utils/utils";
 import { EllipsisVerticalIcon } from "@heroicons/react/16/solid";
 import { CldImage as CldImageDefault } from "next-cloudinary";
 import { useRouter } from "next/navigation";
@@ -26,7 +26,6 @@ export const ListEvents = () => {
   const searchListData = useSelector((state) => state.eventsSearch.list);
 
   useEffect(() => {
-
     if (searchListData.length) {
       setNoData(false);
       setEvents(searchListData);
@@ -50,6 +49,7 @@ export const ListEvents = () => {
   };
 
   if (!events.length) return;
+  console.log(events);
 
   return (
     <div>
@@ -98,7 +98,12 @@ export const ListEvents = () => {
                 <div className="text-sm text-secondary-500">
                   {event.description}
                 </div>
-                <div className="text-sm text-secondary-500">
+                <div
+                  className={cn(
+                    "text-sm text-secondary-500",
+                    !event.capacity && "hidden"
+                  )}
+                >
                   Capacity:
                   <span className="font-semibold text-secondary-300">
                     {" "}
@@ -106,7 +111,12 @@ export const ListEvents = () => {
                   </span>
                 </div>
                 <div className="text-sm text-secondary-500">{event.email}</div>
-                <div className="flex gap-1">
+                <div
+                  className={cn(
+                    "flex gap-1",
+                    !event.start_datetime && "hidden"
+                  )}
+                >
                   <Badge
                     className="md:text-base/6"
                     color={

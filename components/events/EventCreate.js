@@ -29,10 +29,8 @@ export const EventCreate = ({ id }) => {
     const data = new FormData(event.target);
     const formData = Object.fromEntries(data.entries());
 
-    // Ak NEpoužívame weekly opening hours, vyžadujeme start_time
     if (!useOpeningHours) {
       const requiredFields = ["name", "description", "performer", "available"];
-      // Pridáme start_time ako povinný, ak nepoužívame opening hours
       requiredFields.push("start_time");
 
       for (const field of requiredFields) {
@@ -42,8 +40,6 @@ export const EventCreate = ({ id }) => {
         }
       }
     } else {
-      // Ak POUŽÍVAME otváracie hodiny, zmysel má aspoň 1 deň vyplniť
-      // Minimálna kontrola (voliteľné, prispôsob si podľa potrieb)
       const requiredFields = ["name", "description", "performer", "available"];
       for (const field of requiredFields) {
         if (!formData[field]) {
@@ -63,8 +59,17 @@ export const EventCreate = ({ id }) => {
       },
       body: JSON.stringify({ ...formData, id, useOpeningHours }),
     })
-      .then(() => {
-        router.push(`/events/${id}`);
+      .then((e) => {
+        if (useOpeningHours) {
+          return e.json();
+        } else {
+          router.push(`/events/${id}`);
+        }
+      })
+      .then((data) => {
+        console.log(data);
+
+        router.push(`/event/${id}/opening-hours/${data.id}`);
       })
       .catch((err) => {
         console.error("Error:", err);
@@ -155,8 +160,9 @@ export const EventCreate = ({ id }) => {
         )}
 
         {/* Ak používame opening hours, zobrazíme polia na jednotlivé dni */}
-        {useOpeningHours && <OpeningHours />}
-
+        {useOpeningHours && (
+          <div>V dalsom kroky budes moct nastavit otvaracie hodiny</div>
+        )}
         <Divider className="my-10" soft />
 
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2 w-full">

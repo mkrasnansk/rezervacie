@@ -6,44 +6,60 @@ import { Input } from "../input";
 import { Textarea } from "../textarea";
 import { Button } from "../button";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/utils/utils";
 import { Select } from "../select";
 import dayjs from "dayjs";
 import { NextLink } from "../NextLink";
 import { ChevronLeftIcon } from "@heroicons/react/16/solid";
+import { DescriptionFormFieldSection } from "../DescriptionFormFieldSection";
+import { Checkbox, CheckboxField } from "../checkbox";
+import { Label } from "../fieldset";
+import { OpeningHours } from "./OpeningHours";
 
 export const EventEdit = ({ id, eventId, eventData }) => {
   const router = useRouter();
   const [errorState, setErrorState] = useState("");
+  const [useOpeningHours, setUseOpeningHours] = useState(
+    !eventData.start_datetime
+  );
 
   const handleSubmit = (event) => {
     event.preventDefault();
     const data = new FormData(event.target);
     const formData = Object.fromEntries(data.entries());
 
-    const requiredFields = [
-      "name",
-      "description",
-      "start_time",
-      "capacity",
-      "performer",
-      "available",
-    ];
-    for (const field of requiredFields) {
-      if (!formData[field]) {
-        setErrorState(`Please fill out the ${field} field.`);
-        return;
-      } else {
-        setErrorState("OK");
+    if (!useOpeningHours) {
+      const requiredFields = ["name", "description", "performer", "available"];
+      requiredFields.push("start_time");
+
+      for (const field of requiredFields) {
+        if (!formData[field]) {
+          setErrorState(`Please fill out the ${field} field.`);
+          return;
+        }
+      }
+    } else {
+      const requiredFields = ["name", "description", "performer", "available"];
+      for (const field of requiredFields) {
+        if (!formData[field]) {
+          setErrorState(`Please fill out the ${field} field.`);
+          return;
+        }
       }
     }
+
     fetch(`/api/event/edit`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ ...formData, id: id, eventId: eventId }),
+      body: JSON.stringify({
+        ...formData,
+        id,
+        eventId: eventId,
+        useOpeningHours,
+      }),
     });
     router.push(`/events/${id}`);
   };
@@ -64,14 +80,15 @@ export const EventEdit = ({ id, eventId, eventData }) => {
         onSubmit={handleSubmit}
         className="mx-auto max-w-4xl mt-4 "
       >
-        <Heading>Create new event</Heading>
+        <Heading>Edit event</Heading>
         <Divider className="my-10 mt-6" />
 
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-          <div className="space-y-1">
-            <Subheading>Event Name</Subheading>
-            <Text>This will be displayed on your public profile.</Text>
-          </div>
+          <DescriptionFormFieldSection
+            heading="Event Name"
+            description="This will be displayed on your public profile."
+          />
+
           <div>
             <Input
               aria-label="Event Name"
@@ -84,13 +101,10 @@ export const EventEdit = ({ id, eventId, eventData }) => {
         <Divider className="my-10" soft />
 
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-          <div className="space-y-1">
-            <Subheading>Event Description</Subheading>
-            <Text>
-              This will be displayed on your public profile. Maximum 240
-              characters.
-            </Text>
-          </div>
+          <DescriptionFormFieldSection
+            heading="Event Description"
+            description="This will be displayed on your public profile. Maximum 240 characters."
+          />
           <div>
             <Textarea
               aria-label="Event Description"
@@ -103,33 +117,57 @@ export const EventEdit = ({ id, eventId, eventData }) => {
         <Divider className="my-10" soft />
 
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-          <div className="space-y-1">
-            <Subheading>Start Time</Subheading>
-            <Text>Specify the start time of the event.</Text>
-          </div>
-          <div className="space-y-4">
-            <Input
-              type="datetime-local"
-              aria-label="Start Time"
-              name="start_time"
-              defaultValue={dayjs(eventData.start_datetime).format(
-                "YYYY-MM-DDTHH:mm"
-              )}
-            />
-            {/* <CheckboxField>
-                    <Checkbox name="email_is_public" defaultChecked />
-                    <Label>Show email on public profile</Label>
-                  </CheckboxField> */}
+          <DescriptionFormFieldSection
+            heading="Use Weekly Opening Hours"
+            description="If checked, you'll define opening hours for each day. If not, you must specify a start time."
+          />
+          <div className="flex items-center space-x-3">
+            <CheckboxField>
+              <Checkbox
+                id="useOpeningHours"
+                className="stroke-lime-500 "
+                name="useOpeningHours"
+                defaultChecked={useOpeningHours}
+                onChange={(e) => setUseOpeningHours(e)}
+              />
+              <Label htmlFor="useOpeningHours">Enable Weekly Hours</Label>
+            </CheckboxField>
           </div>
         </section>
 
         <Divider className="my-10" soft />
 
+        {/* Ak nepoužívame opening hours, zobrazíme start_time */}
+        {!useOpeningHours && (
+          <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+            <DescriptionFormFieldSection
+              heading="Start Time"
+              description="Specify the exact start time of the event."
+            />
+            <div className="space-y-4">
+              <Input
+                type="datetime-local"
+                aria-label="Start Time"
+                name="start_time"
+                defaultValue={dayjs(eventData.start_datetime).format(
+                  "YYYY-MM-DDTHH:mm"
+                )}
+              />
+            </div>
+          </section>
+        )}
+
+        {/* Ak používame opening hours, zobrazíme polia na jednotlivé dni */}
+        {useOpeningHours && <OpeningHours />}
+
+        <Divider className="my-10" soft />
+
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2 w-full">
-          <div className="space-y-1">
-            <Subheading>Capacity</Subheading>
-            <Text>Specify the capacity of the event.</Text>
-          </div>
+          <DescriptionFormFieldSection
+            heading="Capacity"
+            description="Specify the capacity of the event."
+          />
+
           <div>
             <Input
               className="w-[400px]"
@@ -143,10 +181,11 @@ export const EventEdit = ({ id, eventId, eventData }) => {
 
         <Divider className="my-10" soft />
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2 w-full">
-          <div className="space-y-1">
-            <Subheading>Performer</Subheading>
-            <Text>Specify the performer of the event.</Text>
-          </div>
+          <DescriptionFormFieldSection
+            heading="Performer"
+            description="Specify the performer of the event."
+          />
+
           <div>
             <Input
               className="w-[400px]"
@@ -160,10 +199,11 @@ export const EventEdit = ({ id, eventId, eventData }) => {
         <Divider className="my-10" soft />
 
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2 w-full">
-          <div className="space-y-1">
-            <Subheading>Available</Subheading>
-            <Text>Specify the availability of the event.</Text>
-          </div>
+          <DescriptionFormFieldSection
+            heading="Available"
+            description="Specify the availability of the event."
+          />
+
           <div>
             <Select
               className="w-[230px]"

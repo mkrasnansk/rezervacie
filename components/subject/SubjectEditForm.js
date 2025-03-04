@@ -9,13 +9,14 @@ import { handleSetSearchSubjects } from "@/store/features/search/subjectsSearchS
 import { cn, fetcher } from "@/utils/utils";
 import { CldImage as CldImageDefault } from "next-cloudinary";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import useSWR from "swr";
 import { Checkbox, CheckboxField } from "../checkbox";
 import { Label } from "../fieldset";
 import { Upload } from "../Upload";
 import { handleSetActiveEditId } from "@/store/features/subject/subjectsStateSlice";
+import { DescriptionFormFieldSection } from "../DescriptionFormFieldSection";
 
 export const SubjectEditForm = () => {
   const router = useRouter();
@@ -23,13 +24,16 @@ export const SubjectEditForm = () => {
   const [errorState, setErrorState] = useState("");
   const [logo, setLogo] = useState(null);
   const subjectId = useSelector((state) => state.subjectsState.activeEditId);
-
+  const [isAvailable, setIsAvailable] = useState(false);
   const {
     data: storeData,
     error,
     isLoading,
     isValidating,
   } = useSWR(`/api/subject?id=${subjectId}`, fetcher, {
+    revalidateIfStale: false,
+    revalidateOnFocus: false,
+    revalidateOnReconnect: false,
   });
 
   const handleSubmit = (event) => {
@@ -68,6 +72,16 @@ export const SubjectEditForm = () => {
       }
     });
   };
+  useEffect(() => {
+    if (!storeData || isLoading) return;
+    if (!subjectId) {
+      router.push("/");
+      return;
+    }
+    console.log(storeData.is_available);
+
+    setIsAvailable(!!storeData.is_available);
+  }, [storeData]);
 
   if (isLoading) return <div>Loading...</div>;
   if (isValidating) return <div>Loading...</div>;
@@ -80,13 +94,14 @@ export const SubjectEditForm = () => {
         onSubmit={handleSubmit}
         className="mx-auto max-w-4xl "
       >
-        <Heading>Edit subject</Heading> {subjectId}
+        <Heading>Edit subject</Heading>
         <Divider className="my-10 mt-6" />
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-          <div className="space-y-1">
-            <Subheading>Organization Name</Subheading>
-            <Text>This will be displayed on your public profile.</Text>
-          </div>
+          <DescriptionFormFieldSection
+            heading="Organization Name"
+            description="This will be displayed on your public profile."
+          />
+
           <div>
             <Input
               aria-label="Organization Name"
@@ -97,13 +112,10 @@ export const SubjectEditForm = () => {
         </section>
         <Divider className="my-10" soft />
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-          <div className="space-y-1">
-            <Subheading>Organization Bio</Subheading>
-            <Text>
-              This will be displayed on your public profile. Maximum 240
-              characters.
-            </Text>
-          </div>
+          <DescriptionFormFieldSection
+            heading="Organization Bio"
+            description="This will be displayed on your public profile. Maximum 240 characters."
+          />
           <div>
             <Textarea
               aria-label="Organization Bio"
@@ -114,10 +126,10 @@ export const SubjectEditForm = () => {
         </section>
         <Divider className="my-10" soft />
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-          <div className="space-y-1">
-            <Subheading>Organization Email</Subheading>
-            <Text>This is how customers can contact you for support.</Text>
-          </div>
+          <DescriptionFormFieldSection
+            heading="Organization Email"
+            description="This is how customers can contact you for support."
+          />
           <div className="space-y-4">
             <Input
               type="email"
@@ -135,19 +147,17 @@ export const SubjectEditForm = () => {
         </section>
         <Divider className="my-10" soft />
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-          <div className="space-y-1">
-            <Subheading>Available</Subheading>
-            <Text>
-              This section provides information about the availability of the
-              subject.
-            </Text>
-          </div>
+          <DescriptionFormFieldSection
+            heading="Available"
+            description="This section provides information about the availability of the subject."
+          />
           <div className="space-y-4">
             <CheckboxField>
               <Checkbox
-                className="text-white stroke-orange-300 fill-white"
+                className="text-white stroke-lime-300 fill-white"
                 name="available"
                 defaultChecked={!!storeData.is_available}
+                onClick={() => setIsAvailable(!isAvailable)}
               />
               <Label>Available subject</Label>
             </CheckboxField>
@@ -155,10 +165,10 @@ export const SubjectEditForm = () => {
         </section>
         <Divider className="my-10" soft />
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2 w-full">
-          <div className="space-y-1">
-            <Subheading>Address</Subheading>
-            <Text>This is where your organization is registered.</Text>
-          </div>
+          <DescriptionFormFieldSection
+            heading="Address"
+            description="This is where your organization is registered."
+          />
           <div>
             <Input
               className="w-[400px]"
@@ -170,11 +180,11 @@ export const SubjectEditForm = () => {
         </section>
         <Divider className="my-10" soft />
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2 w-full">
-          <div className="space-y-1">
-            <Subheading>Upload image</Subheading>
-            <Text>Upload an image for your organization profile.</Text>
-          </div>
-          <div className="flex items-center justify-between mr-4">
+          <DescriptionFormFieldSection
+            heading="Upload image"
+            description="Upload an image for your organization profile."
+          />
+          <div className="flex items-center justify-between mr-4 mb-2">
             <Upload setId={(e) => setLogo(e)} />
             <div>
               {!!storeData.logo_path && (

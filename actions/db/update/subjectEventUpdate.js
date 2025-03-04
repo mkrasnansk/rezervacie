@@ -2,22 +2,18 @@ import { connectCall } from "../connection";
 
 export const subjectEventUpdate = async (data) => {
   const db = await connectCall();
-  const {
-    eventId,
-    id,
-    name,
-    description,
-    start_time,
-    capacity,
-    performer,
-    available,
-  } = data;
+
+  console.log(data);
+
+  const { eventId, id, name, description, performer, available } = data;
+  const start = !!data.start_time ? data.start_time : null;
+  const capacity = !!data.capacity ? data.capacity : null;
   const props = [
     eventId,
     id,
     name,
     description,
-    start_time,
+    start,
     capacity,
     performer,
     available,

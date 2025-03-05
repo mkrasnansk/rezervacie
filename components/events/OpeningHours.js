@@ -4,6 +4,7 @@ import { Subheading } from "../heading";
 import { Text } from "../text";
 import { Input } from "../input";
 import { XMarkIcon } from "@heroicons/react/16/solid";
+import { ArrowDownOnSquareIcon } from "@heroicons/react/24/outline";
 
 const dummyData = [
   { open: "08:00", close: "16:00" },
@@ -48,6 +49,12 @@ export const OpeningHours = ({ data = dummyData }) => {
     });
     setWeekData(updatedWeekData);
   };
+  const handleAllTIme = (open, close) => {
+    const updatedWeekData = weekData.map((day, idx) => {
+      return { open, close };
+    });
+    setWeekData(updatedWeekData);
+  };
 
   return (
     <section>
@@ -87,6 +94,12 @@ export const OpeningHours = ({ data = dummyData }) => {
                 className="size-5 text-red-500"
                 onClick={() => handleClearTime(index, "close")}
               />
+              {index === 0 && (
+                <ArrowDownOnSquareIcon
+                  className="size-5 text-lime-500"
+                  onClick={() => handleAllTIme(day.open, day.close)}
+                />
+              )}
             </div>
           </div>
         ))}

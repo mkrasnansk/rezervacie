@@ -3,8 +3,6 @@ import { connectCall } from "../connection";
 export const closeDayEventCallendar = async (data) => {
   const db = await connectCall();
 
-  console.log(data, 'CLOSE DAY EVENT CALENDAR');
-
   const { eventId, day } = data;
   const props = [eventId, day];
 

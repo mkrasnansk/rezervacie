@@ -49,7 +49,6 @@ export const ListEvents = () => {
   };
 
   if (!events.length) return;
-  console.log(events);
 
   return (
     <div>

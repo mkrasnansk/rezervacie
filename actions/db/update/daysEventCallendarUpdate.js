@@ -3,10 +3,9 @@ import { connectCall } from "../connection";
 export const daysEventCallendarUpdate = async (data) => {
   const db = await connectCall();
 
-  console.log(data, "UPDATE DAY EVENT CALENDAR");
-
   try {
     const eventId = data.eventId;
+    const time_interval = !!data.time_interval ? data.time_interval : null;
 
     const daysOfWeek = [1, 2, 3, 4, 5, 6, 7];
     const openCloseTimes = daysOfWeek.map((day) => {
@@ -15,11 +14,11 @@ export const daysEventCallendarUpdate = async (data) => {
       const isOpen = open && close ? 1 : 0;
       return [isOpen, open, close];
     });
-    const props = [eventId, ...openCloseTimes.flat()];
+    const props = [eventId, time_interval, ...openCloseTimes.flat()];
 
     const [result, fields] = await db.query(
       `CALL event_update_opening_hours(
-        ?, 
+        ?, ?,
         ?, ?, ?, 
         ?, ?, ?,  
         ?, ?, ?,  

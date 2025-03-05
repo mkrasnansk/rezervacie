@@ -14,7 +14,6 @@ export async function GET(request, { params }) {
       }
       return event;
     });
-    console.log(data);
 
     return Response.json(data);
   } catch (error) {

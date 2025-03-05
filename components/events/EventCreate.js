@@ -67,8 +67,6 @@ export const EventCreate = ({ id }) => {
         }
       })
       .then((data) => {
-        console.log(data);
-
         router.push(`/event/${id}/opening-hours/${data.id}`);
       })
       .catch((err) => {

@@ -12,7 +12,6 @@ export const ResetEventCallendar = ({ newId }) => {
   const [errorState, setErrorState] = useState("");
 
   const handleSubmit = (event) => {
-    console.log("submit", newId, "newId");
 
     event.preventDefault();
     const data = new FormData(event.target);

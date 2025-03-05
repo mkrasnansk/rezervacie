@@ -13,7 +13,6 @@ export const eventById = async (id) => {
     );
 
     await db.end();
-    console.log(result);
 
     return result[0];
   } catch (error) {

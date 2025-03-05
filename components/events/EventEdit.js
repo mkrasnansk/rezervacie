@@ -73,7 +73,6 @@ export const EventEdit = ({ id, eventId, eventData, hours }) => {
     });
     router.push(`/events/${id}`);
   };
-  console.log(hours);
 
   return (
     <div>
@@ -198,7 +197,7 @@ export const EventEdit = ({ id, eventId, eventData, hours }) => {
               aria-label="Time interval"
               name="time_interval"
               type="number"
-              defaultValue={60}
+              defaultValue={hours.time_interval_minutes}
             />
           </div>
         </section>

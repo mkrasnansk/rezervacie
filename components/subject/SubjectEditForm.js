@@ -78,7 +78,6 @@ export const SubjectEditForm = () => {
       router.push("/");
       return;
     }
-    console.log(storeData.is_available);
 
     setIsAvailable(!!storeData.is_available);
   }, [storeData]);

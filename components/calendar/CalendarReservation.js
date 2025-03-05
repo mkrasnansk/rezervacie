@@ -63,7 +63,7 @@ export const CalendarReservation = ({ hours, available }) => {
       dispatch(handleSetCalendarDate(date.format("YYYY-MM-DD")));
     }
   };
-
+  if (!hours) return;
   const generateTimeSlots = () => {
     if (!selectedDate) return [];
 

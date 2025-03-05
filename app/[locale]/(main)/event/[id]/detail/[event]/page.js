@@ -7,7 +7,5 @@ export default async function page({ params }) {
   const eventData = await eventById(event);
   const eventOpenHoursData = await openHoursEventId(event);
 
-  console.log(eventOpenHoursData);
-
   return <EventDetail id={id} event={eventData} hours={eventOpenHoursData} />;
 }

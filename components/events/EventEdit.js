@@ -17,7 +17,17 @@ import { Checkbox, CheckboxField } from "../checkbox";
 import { Label } from "../fieldset";
 import { OpeningHours } from "./OpeningHours";
 
-export const EventEdit = ({ id, eventId, eventData }) => {
+const days = [
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+  "sunday",
+];
+
+export const EventEdit = ({ id, eventId, eventData, hours }) => {
   const router = useRouter();
   const [errorState, setErrorState] = useState("");
   const [useOpeningHours, setUseOpeningHours] = useState(
@@ -63,6 +73,7 @@ export const EventEdit = ({ id, eventId, eventData }) => {
     });
     router.push(`/events/${id}`);
   };
+  console.log(hours);
 
   return (
     <div>
@@ -158,8 +169,39 @@ export const EventEdit = ({ id, eventId, eventData }) => {
         )}
 
         {/* Ak používame opening hours, zobrazíme polia na jednotlivé dni */}
-        {useOpeningHours && <OpeningHours />}
+        {useOpeningHours && (
+          <section className=" w-full mt-4">
+            <OpeningHours
+              data={
+                hours &&
+                days.map((day) => ({
+                  open: hours[`${day}_is_open`]
+                    ? hours[`${day}_open_time`]
+                    : "",
+                  close: hours[`${day}_is_open`]
+                    ? hours[`${day}_close_time`]
+                    : "",
+                }))
+              }
+            />
+          </section>
+        )}
+        <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2 w-full mt-4">
+          <DescriptionFormFieldSection
+            heading="Time interval"
+            description="Specify time range reservations."
+          />
 
+          <div>
+            <Input
+              className="w-[400px]"
+              aria-label="Time interval"
+              name="time_interval"
+              type="number"
+              defaultValue={60}
+            />
+          </div>
+        </section>
         <Divider className="my-10" soft />
 
         <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2 w-full">

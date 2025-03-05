@@ -4,6 +4,7 @@ import { Badge } from "../badge";
 import dayjs from "dayjs";
 
 export const OpenHoursDetail = ({ hours, available }) => {
+  if (!hours) return;
   const days = [
     {
       day: "Monday",

@@ -19,6 +19,15 @@ export const OpeningHours = ({ data = dummyData }) => {
   const [weekData, setWeekData] = useState(data);
 
   const daysOfWeekNames = [1, 2, 3, 4, 5, 6, 7];
+  const daysOfWeek = [
+    "Pondelok",
+    "Utorok",
+    "Streda",
+    "Štvrtok",
+    "Piatok",
+    "Sobota",
+    "Nedeľa",
+  ];
 
   const handleTimeChange = (index, type, value) => {
     const updatedWeekData = weekData.map((day, idx) => {
@@ -47,10 +56,12 @@ export const OpeningHours = ({ data = dummyData }) => {
         Enter open/close times for each day you operate. Leave blank for days
         off.
       </Text>
-      <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 ">
         {weekData.map((day, index) => (
           <div key={index} className="flex items-center gap-2">
-            <label className="w-20">{daysOfWeekNames[index]}:</label>
+            <label className="w-20">
+              <Text>{daysOfWeek[index]}:</Text>
+            </label>
             <div className="flex items-center gap-2">
               <Input
                 type="time"

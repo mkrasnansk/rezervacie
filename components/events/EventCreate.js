@@ -16,11 +16,11 @@ import { Checkbox, CheckboxField } from "../checkbox";
 import { Label } from "@/components/fieldset";
 import { OpeningHours } from "./OpeningHours";
 import { DescriptionFormFieldSection } from "../DescriptionFormFieldSection";
+import { ServicesDuration } from "./ServicesDuration";
 
 export const EventCreate = ({ id }) => {
   const router = useRouter();
   const [errorState, setErrorState] = useState("");
-
   // Prepínač, či chceme vyplniť otváracie hodiny
   const [useOpeningHours, setUseOpeningHours] = useState(false);
 
@@ -159,7 +159,21 @@ export const EventCreate = ({ id }) => {
 
         {/* Ak používame opening hours, zobrazíme polia na jednotlivé dni */}
         {useOpeningHours && (
-          <div>V dalsom kroky budes moct nastavit otvaracie hodiny</div>
+          <>
+            <section className="grid gap-x-8 gap-y-6 sm:grid-cols-2 w-full">
+              <DescriptionFormFieldSection
+                heading="Service duration"
+                description="Specifiy the services duration of the event."
+              />
+              <div>
+                <ServicesDuration />
+              </div>
+            </section>
+            <Divider className="my-10" soft />
+            <div className="text-center text-lg text-secondary-500 dark:text-secondary-400 mb-8">
+              Po vytvoreni eventu budete moct nastavit otvaracie hodiny
+            </div>
+          </>
         )}
         <Divider className="my-10" soft />
 

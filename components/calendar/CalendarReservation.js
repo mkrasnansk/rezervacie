@@ -111,7 +111,7 @@ export const CalendarReservation = ({ hours, available }) => {
 
     while (current.isBefore(endTime)) {
       slots.push(current.format("HH:mm"));
-      current = current.add(15, "minute");
+      current = current.add(hours.time_interval_minutes, "minute");
     }
     return slots;
   };

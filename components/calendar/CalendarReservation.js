@@ -8,6 +8,9 @@ import {
   handleSetCalendarTime,
 } from "@/store/features/calendar/calendarSlice";
 import { SelectTime } from "./SelectTime";
+import { Button } from "../button";
+import { Badge } from "../badge";
+import { ServicesButtonList } from "./ServicesButtonList";
 
 const createCalendarDays = (currentMonth) => {
   const startOfMonth = currentMonth.startOf("month");
@@ -33,7 +36,7 @@ const createCalendarDays = (currentMonth) => {
   return calendarDays;
 };
 
-export const CalendarReservation = ({ hours, available }) => {
+export const CalendarReservation = ({ hours, available, services }) => {
   const dispatch = useDispatch();
   const [currentMonth, setCurrentMonth] = useState(dayjs());
   const [selectedDate, setSelectedDate] = useState(null);
@@ -211,6 +214,9 @@ export const CalendarReservation = ({ hours, available }) => {
           })}
         </div>
       </div>
+      {/* Služby */}
+      <ServicesButtonList services={services} />
+      {/* Časové sloty */}
       <SelectTime
         timeSlots={timeSlots}
         selectedDate={selectedDate}

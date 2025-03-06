@@ -51,9 +51,6 @@ export const EventCreate = ({ id }) => {
 
     setErrorState("OK");
 
-    console.log({ ...formData, id, useOpeningHours });
-
-
     // Posielame všetko do /api/event/create
     fetch(`/api/event/create`, {
       method: "POST",
@@ -66,11 +63,11 @@ export const EventCreate = ({ id }) => {
         if (useOpeningHours) {
           return e.json();
         } else {
-          // router.push(`/events/${id}`);
+          router.push(`/events/${id}`);
         }
       })
       .then((data) => {
-        // router.push(`/event/${id}/opening-hours/${data.id}`);
+        router.push(`/event/${id}/opening-hours/${data.id}`);
       })
       .catch((err) => {
         console.error("Error:", err);

@@ -72,7 +72,7 @@ export const ServicesDuration = () => {
           }
         >
           <PlusIcon className="size-5 text-brand-600" />
-          Add service
+          <div>Add service</div>
         </Button>
       </div>
     </div>

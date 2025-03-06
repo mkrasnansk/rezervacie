@@ -8,7 +8,7 @@ export const eventOpenHoursInsert = async (data) => {
   }
   try {
     const eventId = data.eventId;
-    const time_interval = !!data.time_interval ? data.time_interval : null;
+    const time_interval = !!data.time_interval ? data.time_interval : 60;
 
     const daysOfWeek = [1, 2, 3, 4, 5, 6, 7];
     const openCloseTimes = daysOfWeek.map((day) => {

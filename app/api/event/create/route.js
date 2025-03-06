@@ -4,13 +4,11 @@ import { eventServicesInsert } from "@/actions/db/insert/eventServicesInsert";
 export async function POST(request) {
   const body = await request.json();
 
-  console.log(body);
 
   const bodyServicesKeys = Object.keys(body).filter((key) =>
     key.includes("service")
   );
 
-  console.log(bodyServicesKeys);
   const bodyServices = bodyServicesKeys
     .filter((key) => !key.includes("duration"))
     .map((key) => {
@@ -19,9 +17,6 @@ export async function POST(request) {
         duration: body[`${key}-duration`],
       };
     });
-  console.log(bodyServices);
-  // TODO
-  return Response.json({ status: 500 });
   try {
     const data = await eventInsert(body);
     const dataServices = await eventServicesInsert({

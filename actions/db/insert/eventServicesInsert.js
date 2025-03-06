@@ -1,14 +1,15 @@
 import { connectCall } from "../connection";
 
-export const eventServicesInsert = async (data) => {
+export const eventServicesInsert = async ({ eventId, bodyServices }) => {
   const db = await connectCall();
   if (!db) {
     return { message: "Error", status: 500 };
   }
   try {
-    const props = [...data];
 
-    const [result, fields] = await db.query(`CALL event_services_insert(?);`, [
+    const props = [eventId, JSON.stringify(bodyServices)];
+
+    const [result, fields] = await db.query(`CALL event_upsert_services(?);`, [
       props,
     ]);
 

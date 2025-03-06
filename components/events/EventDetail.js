@@ -13,7 +13,7 @@ import useSWR from "swr";
 import { fetcher } from "@/utils/utils";
 import { OpenHoursDetail } from "./OpenHoursDetail";
 
-export const EventDetail = ({ id, event, hours }) => {
+export const EventDetail = ({ id, event, hours, services }) => {
   // const {
   //   data: events,
   //   error,
@@ -118,7 +118,7 @@ export const EventDetail = ({ id, event, hours }) => {
       </div>
       <Divider />
       <div>
-        <CalendarReservation hours={hours} available={event.is_available} />
+        <CalendarReservation hours={hours} available={event.is_available} services={services} />
       </div>
     </div>
   );

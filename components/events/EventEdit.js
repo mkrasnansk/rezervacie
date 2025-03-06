@@ -197,7 +197,7 @@ export const EventEdit = ({ id, eventId, eventData, hours }) => {
               aria-label="Time interval"
               name="time_interval"
               type="number"
-              defaultValue={hours.time_interval_minutes}
+              defaultValue={hours?.time_interval_minutes ?? 60}
             />
           </div>
         </section>

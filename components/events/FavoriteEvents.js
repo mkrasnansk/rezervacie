@@ -27,7 +27,6 @@ export const FavoriteEvents = ({ events, mutate }) => {
       }
     });
   };
-  console.log(events);
 
   return (
     <div>

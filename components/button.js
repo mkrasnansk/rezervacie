@@ -23,7 +23,7 @@ export const Button = forwardRef(function Button(
       )}
       ref={ref}
     >
-      <div>{children}</div>
+      {children}
     </Headless.Button>
   );
 });

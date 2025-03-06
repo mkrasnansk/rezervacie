@@ -75,12 +75,25 @@ export const EventDetail = ({ id, event, hours }) => {
           </div>
         </div>
         <div className="flex items-center gap-4">
-          <Badge color="lime" className="md:text-base/6">
-            {event.performer}
-          </Badge>
-          <Badge color="lime" className="md:text-base/6">
-            {event.capacity}
-          </Badge>
+          <div className="flex flex-col gap-2 w-[80px]  ">
+            {!!event.capacity && (
+              <div className="flex justify-between items-center">
+                <span className="mr-2 text-xs text-secondary-600">
+                  Kapacita
+                </span>
+                <Badge className="md:text-base/6" color="lime">
+                  {event.capacity}
+                </Badge>
+              </div>
+            )}
+            <div className="flex justify-between items-center">
+              <span className="mr-2 text-xs text-secondary-600">Autor</span>
+              <Badge className="md:text-base/6" color="lime">
+                {event.performer}
+              </Badge>
+            </div>
+          </div>
+
           <Badge
             className="md:text-base/6"
             color={

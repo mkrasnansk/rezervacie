@@ -110,7 +110,7 @@ export const MainLayout = ({ children }) => {
                 <Square2StackIcon className="size-5 text-secondary-300" />
                 <SidebarLabel>My</SidebarLabel>
               </SidebarItem>
-              <SidebarItem href="/performances" char="/orders">
+              <SidebarItem href="/performances" char="/performances">
                 <TicketIcon className="size-5 text-secondary-300" />
                 <SidebarLabel>Events</SidebarLabel>
               </SidebarItem>

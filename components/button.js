@@ -9,7 +9,7 @@ export const Button = forwardRef(function Button(
 ) {
   return "href" in props ? (
     <NextLink {...props} className={className} ref={ref}>
-      <TouchTarget>{children}</TouchTarget>
+      <div>{children}</div>
     </NextLink>
   ) : (
     <Headless.Button
@@ -23,7 +23,7 @@ export const Button = forwardRef(function Button(
       )}
       ref={ref}
     >
-      <TouchTarget>{children}</TouchTarget>
+      <div>{children}</div>
     </Headless.Button>
   );
 });

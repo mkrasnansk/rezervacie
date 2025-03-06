@@ -11,9 +11,9 @@ import {
 } from "../dropdown";
 import { EllipsisVerticalIcon } from "@heroicons/react/24/outline";
 import dayjs from "dayjs";
+import { NavbarDivider } from "../navbar";
 
 export const FavoriteEvents = ({ events, mutate }) => {
-
   const handleUnsuscribe = (id) => {
     fetch("/api/user/delete/favoriteEvent", {
       method: "POST",
@@ -27,6 +27,7 @@ export const FavoriteEvents = ({ events, mutate }) => {
       }
     });
   };
+  console.log(events);
 
   return (
     <div>
@@ -44,35 +45,59 @@ export const FavoriteEvents = ({ events, mutate }) => {
                   <div className="text-xs/6 text-secondary-500">
                     {event.event_description}
                   </div>
-                  <div className="flex gap-1">
-                    <Badge
-                      color={
-                        dayjs(event.start_datetime).isBefore(dayjs(), "day")
-                          ? "secondary"
-                          : !!event.is_available
-                          ? "lime"
-                          : "secondary"
-                      }
-                    >
-                      {dayjs(event.start_datetime).format("DD. MM. YYYY")}
-                    </Badge>
-                    <Badge
-                      color={
-                        dayjs(event.start_datetime).isBefore(dayjs(), "day")
-                          ? "secondary"
-                          : !!event.is_available
-                          ? "lime"
-                          : "secondary"
-                      }
-                    >
-                      {dayjs(event.start_datetime).format("HH:mm")}
-                    </Badge>
-                  </div>
+
+                  {!event.start_datetime ? (
+                    <div className="text-secondary-400">
+                      <Badge>otvaracie hodiny</Badge>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="flex gap-1">
+                        <Badge
+                          color={
+                            dayjs(event.start_datetime).isBefore(dayjs(), "day")
+                              ? "secondary"
+                              : !!event.is_available
+                              ? "lime"
+                              : "secondary"
+                          }
+                        >
+                          {dayjs(event.start_datetime).format("DD. MM. YYYY")}
+                        </Badge>
+                        <Badge
+                          color={
+                            dayjs(event.start_datetime).isBefore(dayjs(), "day")
+                              ? "secondary"
+                              : !!event.is_available
+                              ? "lime"
+                              : "secondary"
+                          }
+                        >
+                          {dayjs(event.start_datetime).format("HH:mm")}
+                        </Badge>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
               <div className="flex items-center gap-4">
-                <Badge color="lime">{event.performer}</Badge>
-                <Badge color="lime">{event.capacity}</Badge>
+                <div className="flex flex-col gap-2 w-[80px]  ">
+                  {!!event.capacity && (
+                    <div className="flex justify-between items-center">
+                      <span className="mr-2 text-xs text-secondary-600">
+                        Kapacita
+                      </span>
+                      <Badge color="lime">{event.capacity}</Badge>
+                    </div>
+                  )}
+                  <div className="flex justify-between items-center">
+                    <span className="mr-2 text-xs text-secondary-600">
+                      Autor
+                    </span>
+                    <Badge color="lime">{event.performer}</Badge>
+                  </div>
+                </div>
+                <NavbarDivider className="bg-secondary-900/50" />
                 <Badge
                   color={
                     dayjs(event.start_datetime).isBefore(dayjs(), "day")

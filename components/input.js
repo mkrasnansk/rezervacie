@@ -1,5 +1,6 @@
 import { cn } from "@/utils/utils";
 import * as Headless from "@headlessui/react";
+import clsx from "clsx";
 import { forwardRef } from "react";
 
 export function InputGroup({ children, className }) {
@@ -26,9 +27,9 @@ export const Input = forwardRef(function Input(
   return (
     <span
       data-slot="control"
-      className={cn(
-        "bg-secondary-900   px-3 rounded-lg py-2 border  border-secondary-800",
-        className
+      className={clsx(
+        className,
+        "bg-secondary-900   px-3 rounded-lg py-2 border  border-secondary-800"
       )}
     >
       <Headless.Input
@@ -37,7 +38,8 @@ export const Input = forwardRef(function Input(
         className={
           cn(
             "text-base/6 text-secondary-200 placeholder:text-secondary-500",
-            "focus:outline-hidden"
+            "focus:outline-hidden",
+            className
           )
           // Date classes
         }

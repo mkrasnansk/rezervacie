@@ -46,6 +46,17 @@ export const CTARezervation = ({ available }) => {
             </Badge>
           )}
         </div>
+        <div className="md:text-lg text-lime-500">
+          {!!choices.service.name ? (
+            <div>
+              {choices.service.name} ({choices.service.duration} min)
+            </div>
+          ) : (
+            <Badge color="orange" className="md:text-base">
+              Servis nie je zvolený
+            </Badge>
+          )}
+        </div>
       </div>
       <div>
         <Button type="button" onClick={handleRezervation}>
@@ -55,3 +66,7 @@ export const CTARezervation = ({ available }) => {
     </div>
   );
 };
+//TODO je spravena tabulka reservations a treba zacat ukladat
+// reservation_id, user_id, event_id, reservation_datetime, status
+
+//TODO treba reagovat v moznostiach vyberu casu registracie s ohladom na ulozene rezervacie v tabulke reservations

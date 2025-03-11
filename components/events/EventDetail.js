@@ -21,6 +21,7 @@ export const EventDetail = ({ id, event, hours, services }) => {
   //   mutate,
   //   isValidating,
   // } = useSWR(`/api/subject/events/${id}`, fetcher);
+  console.log(services);
 
   return (
     <div className="">
@@ -118,7 +119,11 @@ export const EventDetail = ({ id, event, hours, services }) => {
       </div>
       <Divider />
       <div>
-        <CalendarReservation hours={hours} available={event.is_available} services={services} />
+        <CalendarReservation
+          hours={hours}
+          available={event.is_available}
+          services={services}
+        />
       </div>
     </div>
   );

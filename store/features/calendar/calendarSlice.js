@@ -4,6 +4,7 @@ const initialState = {
   choices: {
     date: null,
     time: null,
+    service: { name: null, duration: null },
   },
   reservations: [],
 };
@@ -26,6 +27,9 @@ export const calendarSlice = createSlice({
     handleSetCalendarDate: (state, action) => {
       state.choices.date = action.payload;
     },
+    handleSetService: (state, action) => {
+      state.choices.service = action.payload;
+    },
     handleSetCalendarTime: (state, action) => {
       state.choices.time = action.payload;
     },
@@ -40,6 +44,7 @@ export const {
   handleSetCalendarTime,
   handleResetCalendar,
   handleAddReservation,
+  handleSetService,
 } = calendarSlice.actions;
 
 export default calendarSlice.reducer;

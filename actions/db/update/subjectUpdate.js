@@ -2,6 +2,9 @@ import { connectCall } from "../connection";
 
 export const subjectUpdate = async (data) => {
   const db = await connectCall();
+  if (!db) {
+    return { message: "Error", status: 500 };
+  }
   const { id, name, bio, address, logo, email } = data;
   const update = [
     id,

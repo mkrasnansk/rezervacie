@@ -2,6 +2,9 @@ import { connectCall } from "../connection";
 
 export const eventSubjectDelete = async (data) => {
   const db = await connectCall();
+  if (!db) {
+    return { message: "Error", status: 500 };
+  }
   const { id, eventId } = data;
   const props = [eventId, id];
 

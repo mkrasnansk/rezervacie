@@ -2,7 +2,9 @@ import { connectCall } from "../connection";
 
 export const daysEventCallendarUpdate = async (data) => {
   const db = await connectCall();
-
+  if (!db) {
+    return { message: "Error", status: 500 };
+  }
   try {
     const eventId = data.eventId;
     const time_interval = !!data.time_interval ? data.time_interval : null;

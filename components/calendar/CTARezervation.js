@@ -6,7 +6,7 @@ import { Badge } from "../badge";
 import { handleAddReservation } from "@/store/features/calendar/calendarSlice";
 import dayjs from "dayjs";
 
-export const CTARezervation = ({ available }) => {
+export const CTARezervation = ({ available, hours }) => {
   const dispatch = useDispatch();
   const choices = useSelector((state) => state.calendar.choices);
 
@@ -18,6 +18,9 @@ export const CTARezervation = ({ available }) => {
         datetime: dayjs(`${choices.date} ${choices.time}`).format(
           "YYYY-MM-DD HH:mm"
         ),
+        duration: !!choices.service.duration
+          ? choices.service.duration
+          : hours.time_interval_minutes,
       })
     );
   };

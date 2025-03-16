@@ -2,7 +2,9 @@ import { connectCall } from "../connection";
 
 export const favoriteInsertUserEvent = async (id) => {
   const db = await connectCall();
-
+  if (!db) {
+    return { message: "Error", status: 500 };
+  }
   try {
     const [result, fields] = await db.query(
       `CALL favorite_insert_user_event(?,?);`,

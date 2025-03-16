@@ -1,16 +1,11 @@
 "use client";
-import React from "react";
-import { Heading } from "../heading";
-import { Badge } from "../badge";
-import { Button } from "../button";
-import dayjs from "dayjs";
-import { Divider } from "../divider";
-import { NextLink } from "../NextLink";
 import { ChevronLeftIcon } from "@heroicons/react/16/solid";
+import dayjs from "dayjs";
+import { Badge } from "../badge";
 import { CalendarReservation } from "../calendar/CalendarReservation";
 import { CTARezervation } from "../calendar/CTARezervation";
-import useSWR from "swr";
-import { fetcher } from "@/utils/utils";
+import { Divider } from "../divider";
+import { NextLink } from "../NextLink";
 import { OpenHoursDetail } from "./OpenHoursDetail";
 
 export const EventDetail = ({ id, event, hours, services }) => {
@@ -115,7 +110,7 @@ export const EventDetail = ({ id, event, hours, services }) => {
       </div>
       <Divider />
       <div className="my-4">
-        <CTARezervation available={event.is_available} />
+        <CTARezervation available={event.is_available} hours={hours}/>
       </div>
       <Divider />
       <div>

@@ -1,19 +1,48 @@
 "use client";
 import { handleSetCalendarTime } from "@/store/features/calendar/calendarSlice";
 import dayjs from "dayjs";
+import isBetween from "dayjs/plugin/isBetween";
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-export const SelectTime = ({ timeSlots, selectedDate, available }) => {
+dayjs.extend(isBetween);
+
+export const SelectTime = ({
+  timeSlots,
+  selectedDate,
+  available,
+  services,
+  hours,
+}) => {
   const dispatch = useDispatch();
   const reservations = useSelector((state) => state.calendar.reservations);
+  const service = useSelector((state) => state.calendar.choices.service);
 
-  // Kontrola, či je konkrétny slot rezervovaný
-  const isSlotReserved = (datetime) => {
+  console.log(reservations);
+
+  // Kontrola, či je konkrétny slot rezervovaný alebo sa prekrýva s iným
+  const isSlotReserved = (datetime, duration) => {
     if (reservations.length) {
-      const reservation = reservations.find((r) => r.datetime === datetime);
-      if (reservation) {
-        return true;
+      const start = dayjs(datetime);
+      const end = start.add(duration, "minute");
+
+      for (const reservation of reservations) {
+        const resStart = dayjs(reservation.datetime);
+        const resEnd = resStart.add(reservation.duration, "minute");
+
+        if (
+          start.isSame(resStart) ||
+          start.isBetween(resStart, resEnd, null, "[)") ||
+          end.isSame(resEnd) ||
+          end.isBetween(resStart, resEnd, null, "(]")
+        ) {
+          return true;
+        }
+
+        // Check if the new reservation completely overlaps an existing one
+        if (start.isBefore(resStart) && end.isAfter(resEnd)) {
+          return true;
+        }
       }
     }
     return false;
@@ -24,11 +53,13 @@ export const SelectTime = ({ timeSlots, selectedDate, available }) => {
     if (!selectedDate) return;
     const dateString = selectedDate.format("YYYY-MM-DD");
     const datetime = dayjs(`${dateString} ${time}`).format("YYYY-MM-DD HH:mm");
-    // Overíme, či už nie je rezervovaný
+    const duration = service.duration || hours.time_interval_minutes;
 
-    if (isSlotReserved(datetime)) {
+    // Overíme, či už nie je rezervovaný alebo sa neprekrýva s iným
+    if (isSlotReserved(datetime, duration)) {
       return;
     }
+
     // Uložíme do state
     dispatch(handleSetCalendarTime(time));
   };
@@ -46,7 +77,11 @@ export const SelectTime = ({ timeSlots, selectedDate, available }) => {
         <select
           className="border border-secondary-800 p-2 rounded w-full bg-secondary-900 "
           onChange={(e) => handleReserveSlot(e.target.value)}
-          disabled={!selectedDate || !available}
+          disabled={
+            !!services.length
+              ? !service.duration && !!selectedDate && !!available
+              : !selectedDate || !available
+          }
         >
           <option value="">-- Zvoľte čas --</option>
           {timeSlots.map((time) => {
@@ -56,7 +91,8 @@ export const SelectTime = ({ timeSlots, selectedDate, available }) => {
             const datetime = dayjs(`${dateString} ${time}`).format(
               "YYYY-MM-DD HH:mm"
             );
-            const isReserved = dateString && isSlotReserved(datetime);
+            const duration = service.duration || hours.time_interval_minutes;
+            const isReserved = dateString && isSlotReserved(datetime, duration);
             return (
               <option key={time} value={time} disabled={isReserved}>
                 {time}
@@ -73,7 +109,7 @@ export const SelectTime = ({ timeSlots, selectedDate, available }) => {
           {!!reservations.length &&
             reservations.map((r, i) => (
               <li key={i}>
-                {r.date} - {r.time}
+                {r.date} - {r.time} - {r.duration} min
               </li>
             ))}
         </ul>

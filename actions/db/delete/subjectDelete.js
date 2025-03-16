@@ -2,6 +2,9 @@ import { connectCall } from "../connection";
 
 export const subjectDelete = async (id) => {
   const db = await connectCall();
+  if (!db) {
+    return { message: "Error", status: 500 };
+  }
 
   try {
     const [result, fields] = await db.query(

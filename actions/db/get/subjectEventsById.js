@@ -2,6 +2,7 @@ import { connectCall } from "../connection";
 
 export const subjectEventsById = async (id) => {
   const db = await connectCall();
+  if (!db) return;
 
   try {
     const [result, fields] = await db.query(

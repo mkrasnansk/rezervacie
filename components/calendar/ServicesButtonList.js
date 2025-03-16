@@ -11,6 +11,8 @@ export const ServicesButtonList = ({ services }) => {
     dispatch(handleSetService(service));
   };
 
+  if (!services.length) return;
+
   return (
     <div className="flex flex-col gap-4">
       {services.map((service, index) => (

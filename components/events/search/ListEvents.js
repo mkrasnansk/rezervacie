@@ -78,6 +78,7 @@ export const ListEvents = () => {
                       height="150"
                       alt={event.logo_path}
                       className="aspect-3/2 rounded-lg shadow-sm"
+                      onError={() => "/public/file.svg"}
                       crop={{
                         type: "auto",
                         source: true,

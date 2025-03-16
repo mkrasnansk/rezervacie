@@ -28,8 +28,9 @@ export const EventsForSubject = ({ id, subject }) => {
   };
 
   if (isLoading) return <div>Loading...</div>;
-  if (error) return <div>Error</div>;
-
+  if (error || !events.length) {
+    return;
+  }
   return (
     <div>
       <div className="max-lg:hidden ">

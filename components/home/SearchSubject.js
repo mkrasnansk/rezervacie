@@ -72,7 +72,7 @@ export const SearchSubject = () => {
               />
             </InputGroup>
           </div>
-          <div>
+          {/* <div>
             <Select
               name="sort_by"
               className="w-36 py-[9px] bg-secondary-950/10 border  border-secondary-800 text-base/6 text-secondary-200 placeholder:text-secondary-500"
@@ -81,7 +81,7 @@ export const SearchSubject = () => {
               <option value="date">Sort by date</option>
               <option value="status">Sort by status</option>
             </Select>
-          </div>
+          </div> */}
         </div>
         <div className="flex ">
           <Button onClick={handleGoCreatePage}>Create subject</Button>

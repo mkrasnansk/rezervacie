@@ -146,6 +146,7 @@ export const CalendarReservation = ({ hours, available, services }) => {
         return 0;
     }
   };
+  console.log(timeSlots, "timeSlots");
 
   return (
     <div className="p-4 flex flex-col md:flex-row gap-8">
@@ -222,7 +223,11 @@ export const CalendarReservation = ({ hours, available, services }) => {
         </div>
       </div>
       {/* Služby */}
-      <ServicesButtonList services={services} />
+      <ServicesButtonList
+        services={services}
+        timeSlots={timeSlots}
+        selectedDate={selectedDate}
+      />
       {/* Časové sloty */}
       <SelectTime
         timeSlots={timeSlots}

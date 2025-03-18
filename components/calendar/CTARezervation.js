@@ -18,6 +18,7 @@ export const CTARezervation = ({ available, hours }) => {
         datetime: dayjs(`${choices.date} ${choices.time}`).format(
           "YYYY-MM-DD HH:mm"
         ),
+        name: choices.service.name,
         duration: !!choices.service.duration
           ? choices.service.duration
           : hours.time_interval_minutes,

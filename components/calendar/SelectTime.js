@@ -7,6 +7,34 @@ import { useDispatch, useSelector } from "react-redux";
 
 dayjs.extend(isBetween);
 
+// Kontrola, či je konkrétny slot rezervovaný alebo sa prekrýva s iným
+export const isSlotReserved = (datetime, duration, reservations) => {
+  if (reservations.length) {
+    const start = dayjs(datetime);
+    const end = start.add(duration, "minute");
+
+    for (const reservation of reservations) {
+      const resStart = dayjs(reservation.datetime);
+      const resEnd = resStart.add(reservation.duration, "minute");
+
+      if (
+        start.isSame(resStart) ||
+        start.isBetween(resStart, resEnd, null, "[)") ||
+        end.isSame(resEnd) ||
+        end.isBetween(resStart, resEnd, null, "(]")
+      ) {
+        return true;
+      }
+
+      // Check if the new reservation completely overlaps an existing one
+      if (start.isBefore(resStart) && end.isAfter(resEnd)) {
+        return true;
+      }
+    }
+  }
+  return false;
+};
+
 export const SelectTime = ({
   timeSlots,
   selectedDate,
@@ -18,35 +46,6 @@ export const SelectTime = ({
   const reservations = useSelector((state) => state.calendar.reservations);
   const service = useSelector((state) => state.calendar.choices.service);
 
-  console.log(reservations);
-
-  // Kontrola, či je konkrétny slot rezervovaný alebo sa prekrýva s iným
-  const isSlotReserved = (datetime, duration) => {
-    if (reservations.length) {
-      const start = dayjs(datetime);
-      const end = start.add(duration, "minute");
-
-      for (const reservation of reservations) {
-        const resStart = dayjs(reservation.datetime);
-        const resEnd = resStart.add(reservation.duration, "minute");
-
-        if (
-          start.isSame(resStart) ||
-          start.isBetween(resStart, resEnd, null, "[)") ||
-          end.isSame(resEnd) ||
-          end.isBetween(resStart, resEnd, null, "(]")
-        ) {
-          return true;
-        }
-
-        // Check if the new reservation completely overlaps an existing one
-        if (start.isBefore(resStart) && end.isAfter(resEnd)) {
-          return true;
-        }
-      }
-    }
-    return false;
-  };
 
   // Rezervácia slotu
   const handleReserveSlot = (time) => {
@@ -56,7 +55,7 @@ export const SelectTime = ({
     const duration = service.duration || hours.time_interval_minutes;
 
     // Overíme, či už nie je rezervovaný alebo sa neprekrýva s iným
-    if (isSlotReserved(datetime, duration)) {
+    if (isSlotReserved(datetime, duration, reservations)) {
       return;
     }
 
@@ -92,7 +91,7 @@ export const SelectTime = ({
               "YYYY-MM-DD HH:mm"
             );
             const duration = service.duration || hours.time_interval_minutes;
-            const isReserved = dateString && isSlotReserved(datetime, duration);
+            const isReserved = dateString && isSlotReserved(datetime, duration, reservations);
             return (
               <option key={time} value={time} disabled={isReserved}>
                 {time}

@@ -2,7 +2,6 @@
 import { handleSetCalendarTime } from "@/store/features/calendar/calendarSlice";
 import dayjs from "dayjs";
 import isBetween from "dayjs/plugin/isBetween";
-import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 dayjs.extend(isBetween);
@@ -45,7 +44,6 @@ export const SelectTime = ({
   const dispatch = useDispatch();
   const reservations = useSelector((state) => state.calendar.reservations);
   const service = useSelector((state) => state.calendar.choices.service);
-
 
   // Rezervácia slotu
   const handleReserveSlot = (time) => {
@@ -91,7 +89,8 @@ export const SelectTime = ({
               "YYYY-MM-DD HH:mm"
             );
             const duration = service.duration || hours.time_interval_minutes;
-            const isReserved = dateString && isSlotReserved(datetime, duration, reservations);
+            const isReserved =
+              dateString && isSlotReserved(datetime, duration, reservations);
             return (
               <option key={time} value={time} disabled={isReserved}>
                 {time}

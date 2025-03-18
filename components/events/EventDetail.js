@@ -16,7 +16,6 @@ export const EventDetail = ({ id, event, hours, services }) => {
   //   mutate,
   //   isValidating,
   // } = useSWR(`/api/subject/events/${id}`, fetcher);
-  console.log(services, "services");
 
   return (
     <div className="">

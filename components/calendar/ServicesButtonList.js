@@ -7,7 +7,6 @@ import { handleSetService } from "@/store/features/calendar/calendarSlice";
 
 export const ServicesButtonList = ({ services }) => {
   const dispatch = useDispatch();
-  const reservations = useSelector((state) => state.calendar.reservations);
 
   const handlService = (service) => {
     dispatch(handleSetService(service));
@@ -35,7 +34,12 @@ export const ServicesButtonList = ({ services }) => {
             type="button"
             className="flex gap-4 min-w-[150px] bg-transparent border border-secondary-900 text-secondary-300 text-xs/6 justify-between"
             onClick={() =>
-              handlService({ name: service.name, duration: service.duration })
+              handlService({
+                id: service.id,
+                eventId: service.eventId,
+                name: service.name,
+                duration: service.duration,
+              })
             }
           >
             <div className="max-w-[100px] ">{service.name}</div>

@@ -8,15 +8,7 @@ import { Divider } from "../divider";
 import { NextLink } from "../NextLink";
 import { OpenHoursDetail } from "./OpenHoursDetail";
 
-export const EventDetail = ({ id, event, hours, services }) => {
-  // const {
-  //   data: events,
-  //   error,
-  //   isLoading,
-  //   mutate,
-  //   isValidating,
-  // } = useSWR(`/api/subject/events/${id}`, fetcher);
-
+export const EventDetail = ({ id, event, hours, services, eventId }) => {
   return (
     <div className="">
       <div className="max-lg:hidden ">
@@ -109,7 +101,12 @@ export const EventDetail = ({ id, event, hours, services }) => {
       </div>
       <Divider />
       <div className="my-4">
-        <CTARezervation available={event.is_available} hours={hours} />
+        <CTARezervation
+          available={event.is_available}
+          hours={hours}
+          eventId={eventId}
+          services={services}
+        />
       </div>
       <Divider />
       <div>

@@ -12,9 +12,12 @@ export default async function page({ params }) {
   return (
     <EventDetail
       id={id}
+      eventId={event}
       event={eventData}
       hours={eventOpenHoursData}
-      services={eventServicesData}
+      services={eventServicesData.services.map((service) => {
+        return { ...service, id: eventServicesData.id, eventId: event };
+      })}
     />
   );
 }

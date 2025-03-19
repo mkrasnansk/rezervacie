@@ -115,3 +115,4 @@ export const SelectTime = ({
     </div>
   );
 };
+//TODO treba getnut vsetky rezervacie z db a zobrazit ich v liste pod selectom (novy komponent)

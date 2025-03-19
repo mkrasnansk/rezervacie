@@ -5,25 +5,26 @@ import { useDispatch, useSelector } from "react-redux";
 import { Badge } from "../badge";
 import { handleAddReservation } from "@/store/features/calendar/calendarSlice";
 import dayjs from "dayjs";
+import { reservationEventInsert } from "@/actions/db/insert/reservationEventInsert";
 
-export const CTARezervation = ({ available, hours }) => {
-  const dispatch = useDispatch();
+export const CTARezervation = ({ available, hours, eventId, services }) => {
   const choices = useSelector((state) => state.calendar.choices);
 
-  const handleRezervation = () => {
-    dispatch(
-      handleAddReservation({
-        date: dayjs(choices.date).format("DD. MM. YYYY"),
-        time: choices.time,
-        datetime: dayjs(`${choices.date} ${choices.time}`).format(
-          "YYYY-MM-DD HH:mm"
-        ),
-        name: choices.service.name,
-        duration: !!choices.service.duration
-          ? choices.service.duration
-          : hours.time_interval_minutes,
-      })
-    );
+  const handleRezervation =  () => {
+    reservationEventInsert({
+      user_id: 1,
+      event_id: eventId,
+      service_id: services[0]?.id ?? null,
+      reservation_datetime: dayjs(`${choices.date} ${choices.time}`).format(
+        "YYYY-MM-DD HH:mm"
+      ),
+      status: "pending",
+    }).then((res) => {
+      console.log(res, "reservation insert");
+    });
+
+    //TODO treba zavolat akciu ktora zobrazi spravu o neuspesnej rezervacii
+    //TODO treba zavolat akciu ktora zobrazi spravu o uspesnej rezervacii
   };
   if (!available) {
     return <div>Bohuzial nieje mozne rezervovat</div>;

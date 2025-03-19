@@ -10,7 +10,6 @@ export const connectCall = async () => {
       password: process.env.MYSQL_PASSWORD,
       database: process.env.MYSQL_DATABASE,
     };
-    console.log("-----------------------------------");
 
     const connection = await mysql.createConnection(access);
     return connection;

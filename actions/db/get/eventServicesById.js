@@ -15,7 +15,7 @@ export const eventServicesById = async (id) => {
 
     await db.end();
 
-    return result[0]?.services ?? [];
+    return { id: result[0].id, services: result[0]?.services ?? [] };
   } catch (error) {
     await db.end();
     console.log(error);

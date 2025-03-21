@@ -7,6 +7,7 @@ import { handleAddReservation } from "@/store/features/calendar/calendarSlice";
 import dayjs from "dayjs";
 import { reservationEventInsert } from "@/actions/db/insert/reservationEventInsert";
 import { useSWRConfig } from "swr";
+import { cn } from "@/utils/utils";
 
 export const CTARezervation = ({ available, hours, eventId, services }) => {
   const choices = useSelector((state) => state.calendar.choices);
@@ -38,7 +39,7 @@ export const CTARezervation = ({ available, hours, eventId, services }) => {
     //TODO treba zavolat akciu ktora zobrazi spravu o uspesnej rezervacii
   };
   if (!available) {
-    return <div>Bohuzial nieje mozne rezervovat</div>;
+    return <div className="animate-pulse">Bohuzial nieje mozne rezervovat</div>;
   }
 
   return (
@@ -48,7 +49,7 @@ export const CTARezervation = ({ available, hours, eventId, services }) => {
           {!!choices.date ? (
             <div className="md:text-lg text-lime-500">{choices.date}</div>
           ) : (
-            <Badge color="orange" className="md:text-base">
+            <Badge color="orange" className="md:text-base animate-pulse ">
               Dátum nie je zvolený
             </Badge>
           )}
@@ -57,7 +58,7 @@ export const CTARezervation = ({ available, hours, eventId, services }) => {
           {!!choices.time ? (
             <div>{choices.time}</div>
           ) : (
-            <Badge color="orange" className="md:text-base">
+            <Badge color="orange" className="md:text-base animate-pulse">
               Čas nie je zvolený
             </Badge>
           )}
@@ -68,14 +69,23 @@ export const CTARezervation = ({ available, hours, eventId, services }) => {
               {choices.service.name} ({choices.service.duration} min)
             </div>
           ) : (
-            <Badge color="orange" className="md:text-base">
+            <Badge color="orange" className="md:text-base animate-pulse">
               Servis nie je zvolený
             </Badge>
           )}
         </div>
       </div>
       <div>
-        <Button type="button" onClick={handleRezervation}>
+        <Button
+          type="button"
+          onClick={handleRezervation}
+          disabled={!choices.date || !choices.time || !choices.service.name}
+          className={cn(
+            !!choices.date && !!choices.time && !!choices.service.name
+              ? ""
+              : "cursor-none"
+          )}
+        >
           Rezervovať
         </Button>
       </div>

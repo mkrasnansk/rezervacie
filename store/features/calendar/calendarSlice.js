@@ -29,6 +29,7 @@ export const calendarSlice = createSlice({
     },
     handleSetService: (state, action) => {
       state.choices.service = action.payload;
+      state.choices.time = null;
     },
     handleSetCalendarTime: (state, action) => {
       state.choices.time = action.payload;

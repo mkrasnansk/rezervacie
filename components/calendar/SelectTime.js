@@ -76,7 +76,30 @@ export const SelectTime = ({
     dispatch(handleSetCalendarTime(time));
   };
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading || isValidating) {
+    return (
+      <div className="w-full md:w-1/2">
+        <div className="flex gap-1 items-center">
+          <div className="mb-2 text-lg font-semibold">Vybraný dátum:</div>
+          <div className="mb-2 h-6 w-[90px] bg-secondary-900 animate-pulse"></div>
+        </div>
+        <div className="max-w-sm">
+          <label className="block mb-1 font-semibold">Vyberte čas:</label>
+          <div className="mb-2 h-9 w-full rounded bg-secondary-900 animate-pulse"></div>
+        </div>
+        <div className="mt-4">
+          <h2 className="font-semibold">Všetky rezervácie:</h2>
+          <div className="flex flex-col gap-2">
+            <div className="h-6 w-[250px] bg-secondary-900 animate-pulse"></div>
+            <div className="h-6 w-[250px] bg-secondary-900 animate-pulse"></div>
+            <div className="h-6 w-[250px] bg-secondary-900 animate-pulse"></div>
+            <div className="h-6 w-[250px] bg-secondary-900 animate-pulse"></div>
+            <div className="h-6 w-[250px] bg-secondary-900 animate-pulse"></div>
+          </div>
+        </div>
+      </div>
+    );
+  }
   if (error) return <div>Failed to load</div>;
   return (
     <div className="w-full md:w-1/2">
@@ -124,7 +147,8 @@ export const SelectTime = ({
           {!!reservations.length &&
             reservations.map((r, i) => (
               <li key={i}>
-                {dayjs(r.reservation_datetime).format("DD. MM. YYYY HH:mm")} - {r.service_duration} min
+                {dayjs(r.reservation_datetime).format("DD. MM. YYYY HH:mm")} -{" "}
+                {r.service_duration} min
               </li>
             ))}
         </ul>

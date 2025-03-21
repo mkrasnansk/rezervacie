@@ -7,10 +7,25 @@ export const reservationEventInsert = async (data) => {
     return { message: "CONNECTION", status: 500 };
   }
   try {
-    const { user_id, event_id, service_id, reservation_datetime, status } =
-      data;
+    const {
+      user_id,
+      event_id,
+      service_id,
+      service_name,
+      duration,
+      reservation_datetime,
+      status,
+    } = data;
 
-    const props = [user_id, event_id, service_id, reservation_datetime, status];
+    const props = [
+      user_id,
+      event_id,
+      service_id,
+      service_name,
+      duration,
+      reservation_datetime,
+      status,
+    ];
 
     const [result, fields] = await db.query(
       `CALL reservation_event_insert(?);`,

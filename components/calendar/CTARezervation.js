@@ -6,21 +6,32 @@ import { Badge } from "../badge";
 import { handleAddReservation } from "@/store/features/calendar/calendarSlice";
 import dayjs from "dayjs";
 import { reservationEventInsert } from "@/actions/db/insert/reservationEventInsert";
+import { useSWRConfig } from "swr";
 
 export const CTARezervation = ({ available, hours, eventId, services }) => {
   const choices = useSelector((state) => state.calendar.choices);
+  console.log(choices.service.name, "choices");
+  const { mutate } = useSWRConfig();
 
-  const handleRezervation =  () => {
+  const handleRezervation = () => {
     reservationEventInsert({
       user_id: 1,
       event_id: eventId,
       service_id: services[0]?.id ?? null,
+      service_name: choices.service.name,
+      duration: choices.service.duration,
       reservation_datetime: dayjs(`${choices.date} ${choices.time}`).format(
         "YYYY-MM-DD HH:mm"
       ),
       status: "pending",
     }).then((res) => {
       console.log(res, "reservation insert");
+
+      mutate(
+        `/api/event/reservations?event=${services[0].eventId}&date=${dayjs(
+          choices.date
+        ).format("YYYY-MM-DD")}`
+      );
     });
 
     //TODO treba zavolat akciu ktora zobrazi spravu o neuspesnej rezervacii

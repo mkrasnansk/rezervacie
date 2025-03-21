@@ -1,8 +1,12 @@
 "use client";
+import { getReservationsEventByDay } from "@/actions/db/get/reservationsEventByDay";
 import { handleSetCalendarTime } from "@/store/features/calendar/calendarSlice";
+import { fetcher } from "@/utils/utils";
 import dayjs from "dayjs";
 import isBetween from "dayjs/plugin/isBetween";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import useSWR from "swr";
 
 dayjs.extend(isBetween);
 
@@ -13,8 +17,8 @@ export const isSlotReserved = (datetime, duration, reservations) => {
     const end = start.add(duration, "minute");
 
     for (const reservation of reservations) {
-      const resStart = dayjs(reservation.datetime);
-      const resEnd = resStart.add(reservation.duration, "minute");
+      const resStart = dayjs(reservation.reservation_datetime);
+      const resEnd = resStart.add(reservation.service_duration, "minute");
 
       if (
         start.isSame(resStart) ||
@@ -42,7 +46,18 @@ export const SelectTime = ({
   hours,
 }) => {
   const dispatch = useDispatch();
-  const reservations = useSelector((state) => state.calendar.reservations);
+  const {
+    data: reservations,
+    error,
+    isLoading,
+    mutate,
+    isValidating,
+  } = useSWR(
+    `/api/event/reservations?event=${
+      services[0].eventId
+    }&date=${selectedDate?.format("YYYY-MM-DD")}`, //getReservationsEventByDay({ event: "", date: selectedDate })
+    fetcher
+  );
   const service = useSelector((state) => state.calendar.choices.service);
 
   // Rezervácia slotu
@@ -61,6 +76,8 @@ export const SelectTime = ({
     dispatch(handleSetCalendarTime(time));
   };
 
+  if (isLoading) return <div>Loading...</div>;
+  if (error) return <div>Failed to load</div>;
   return (
     <div className="w-full md:w-1/2">
       <div className="mb-2 text-lg font-semibold">
@@ -107,7 +124,7 @@ export const SelectTime = ({
           {!!reservations.length &&
             reservations.map((r, i) => (
               <li key={i}>
-                {r.date} - {r.time} - {r.duration} min
+                {dayjs(r.reservation_datetime).format("DD. MM. YYYY HH:mm")} - {r.service_duration} min
               </li>
             ))}
         </ul>

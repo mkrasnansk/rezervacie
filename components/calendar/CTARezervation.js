@@ -1,18 +1,24 @@
 "use client";
-import React from "react";
-import { Button } from "../button";
-import { useDispatch, useSelector } from "react-redux";
-import { Badge } from "../badge";
-import { handleAddReservation } from "@/store/features/calendar/calendarSlice";
-import dayjs from "dayjs";
 import { reservationEventInsert } from "@/actions/db/insert/reservationEventInsert";
-import { useSWRConfig } from "swr";
+import { defOptions } from "@/utils/toastOptions";
 import { cn } from "@/utils/utils";
+import dayjs from "dayjs";
+import { useSelector } from "react-redux";
+import { toast } from "react-toastify";
+import { useSWRConfig } from "swr";
+import { Badge } from "../badge";
+import { Button } from "../button";
 
 export const CTARezervation = ({ available, hours, eventId, services }) => {
   const choices = useSelector((state) => state.calendar.choices);
-  console.log(choices.service.name, "choices");
   const { mutate } = useSWRConfig();
+
+  const notifySucces = () =>
+    toast.success("Super mas registrovany termin!", defOptions);
+  const notifyDuplicate = () =>
+    toast.error("Ops rezervacia je uz obsadená!", defOptions);
+  const notifyError = () =>
+    toast.error("Ops nastal problem s registraciou.", defOptions);
 
   const handleRezervation = () => {
     reservationEventInsert({
@@ -26,7 +32,11 @@ export const CTARezervation = ({ available, hours, eventId, services }) => {
       ),
       status: "pending",
     }).then((res) => {
-      console.log(res, "reservation insert");
+      res.message === "Success"
+        ? notifySucces()
+        : res.message === "DUPLICATE"
+        ? notifyDuplicate()
+        : notifyError();
 
       mutate(
         `/api/event/reservations?event=${services[0].eventId}&date=${dayjs(

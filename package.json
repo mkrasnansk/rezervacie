@@ -15,7 +15,7 @@
     "clsx": "^2.1.1",
     "dayjs": "^1.11.13",
     "framer-motion": "^12.4.3",
-    "mysql2": "^3.12.0",
+    "mysql2": "^3.25.0",
     "next": "15.1.7",
     "next-auth": "^4.24.11",
     "next-cloudinary": "^6.16.0",
